@@ -64,6 +64,8 @@ export const PRODUCTS = {
   "pedal-control": { name: "Central Pedal Control", cents: 5000, keys: { P: 1 } },
   // soon: shown instead of the buy button, and the cart refuses it, until it ships (set here, not on the price page)
   pedal: { name: "Central Pedal (built, software installed)", cents: 65000, ships: true, hardware: true, keys: { P: 1 }, soon: "Coming mid 2027" },
+  // Central Pad Pedal: the pads-only pedal, built with its software on it (it needs no key)
+  "pad-pedal": { name: "Central Pad Pedal (built, software installed)", cents: 25000, ships: true, hardware: true, keys: {}, soon: "Coming mid 2027" },
 };
 // Discount codes (typed in the cart; any capitals). Staff change them on the website's price page.
 // percent codes: off everything but the built pedal (keys, packs, slots, renewals; not monthly plans); once per church.
