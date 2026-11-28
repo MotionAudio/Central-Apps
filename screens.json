@@ -50,6 +50,7 @@
 
     { "id": "hdmi-auto", "kind": "hdmi", "name": "HDMI touch screen - any size (it says its own size)", "also": "most screens sold for the Pi: Waveshare, Elecrow, SunFounder, ROADOM, the official monitors", "config": [] },
     { "id": "hdmi-35", "kind": "hdmi", "size": 3.5, "res": [480, 320], "name": "3.5\" HDMI touch (MPI3508) 480×320", "config": [], "video": "480x320M@60" },
+    {"id": "hdmi-35-640", "kind": "hdmi", "size": 3.5, "res": [640, 480], "name": "3.5\" HDMI touch 640×480 (Waveshare 3.5\" HDMI LCD (E))", "also": "IPS, glass touch over USB-C", "config": [], "video": "640x480M@60"},
     { "id": "hdmi-4", "kind": "hdmi", "size": 4, "res": [800, 480], "name": "4\" HDMI touch (MPI4008) 800×480", "config": [], "video": "800x480M@60" },
     { "id": "hdmi-5", "kind": "hdmi", "size": 5, "res": [800, 480], "name": "5\" HDMI touch 800×480 (Waveshare 5\", Elecrow, MPI5008)", "config": [], "video": "800x480M@60" },
     { "id": "hdmi-7-800", "kind": "hdmi", "size": 7, "res": [800, 480], "name": "7\" HDMI touch 800×480", "config": [], "video": "800x480M@60" },

@@ -635,5 +635,33 @@
   "file": "img/io/output8-screen.webp",
   "alt": "The output box's gold screen: STAGE LEFT, 1 GB, SLOT 2 on the top line, CONTROLLER: PEDAL and CLOCK LOCKED on the second, then eight meters labelled L, R, WDG1, WDG2, IEM1, IEM2, SUB and 8.",
   "caption": "The screen, drawn by the box's own software."
+ },
+ {
+  "id": "pad-pedal-render-hero",
+  "app": "Central Pad Pedal",
+  "file": "img/apps/pad-pedal/render-hero.webp",
+  "alt": "Central Pad Pedal from the front left: a 3D render of a black pedal with four silver footswitches marked PREV, START, STOP and NEXT in gold, a gold volume slider, and a small touch screen showing the key A and the pad playing.",
+  "caption": "Central Pad Pedal, rendered from its case design."
+ },
+ {
+  "id": "pad-pedal-screen-playing",
+  "app": "Central Pad Pedal",
+  "file": "img/apps/pad-pedal/screen-playing.webp",
+  "alt": "The pad pedal's screen: the key A in large gold letters, the song Goodness of God, 2 of 4, the pad sound Ambient Pad, a level bar, and the four footswitches along the bottom showing Way Maker, Playing, Stop and Build My Life.",
+  "caption": "The key, the song and the pad, and what each footswitch does next."
+ },
+ {
+  "id": "pad-pedal-screen-songs",
+  "app": "Central Pad Pedal",
+  "file": "img/apps/pad-pedal/screen-songs.webp",
+  "alt": "The pad pedal's song list: four songs, each with its key and pad, the second one highlighted.",
+  "caption": "A song list: Previous and Next step through it, key and pad together."
+ },
+ {
+  "id": "pad-pedal-screen-keys",
+  "app": "Central Pad Pedal",
+  "file": "img/apps/pad-pedal/screen-keys.webp",
+  "alt": "The pad pedal's twelve keys in a grid, with A picked.",
+  "caption": "Any key, one tap."
  }
 ]

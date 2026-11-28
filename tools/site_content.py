@@ -682,7 +682,7 @@ IO_GUIDES = {
 _CB, _USES = UPCOMING["control_box"], {u["id"]: u for u in UPCOMING["uses"]}
 PROJECTS = {
     "title": "Every project, and when it's coming",
-    "lede": "Here's everything I'm working on at Motion Audio in one place. The apps are out now. The pedal and the Central I/O boxes are still being built, so their dates are my best estimate, and I'll change them here if they move.",
+    "lede": "Here's everything I'm working on at Motion Audio in one place. The apps are out now. The pedals and the Central I/O boxes are still being built, so their dates are my best estimate, and I'll change them here if they move.",
     "now": {"title": "Out now", "text": "You can download these today. Central Production is free and runs in your browser.",
             "apps": ["pedal-control", "control", "usage", "services", "production"], "chip": "Out now"},
     "coming": {"title": "Coming", "text": "None of these are for sale yet, and some details will change before they ship."},
@@ -690,7 +690,10 @@ PROJECTS = {
         {"when": "Mid 2027", "note": "", "items": [
             {"id": "central-pedal", "name": "Central Pedal", "icon": "central-pedal", "chip": "Coming mid 2027", "shot": "pedal-render-hero",
              "line": "The pedal at the worship leader's feet. It plays your tracks and pads, shows the band the chart and the lyrics, and runs your guitar or keys rig, all from 8 footswitches and a 7-inch touch screen.",
-             "href": "/apps/pedal/", "go": "See what it does"}]},
+             "href": "/apps/pedal/", "go": "See what it does"},
+            {"id": "pad-pedal", "name": "Central Pad Pedal", "chip": "Coming mid 2027", "shot": "pad-pedal-render-hero",
+             "line": "Just pads. Four footswitches, a volume slider and a small touch screen: start a pad in any key, step through the songs, fade it out. The same pads as the Central Pedal.",
+             "href": "/pad-pedal/", "go": "See the pad pedal"}]},
         {"when": "July 2027", "note": "All three Central I/O boxes come out together on Kickstarter.", "items": [
             {"id": "control-box", "name": "Central I/O Control Box", "chip": "On Kickstarter, July 2027", "img": _CB["hero"],
              "line": "The brain of Central I/O, at your sound desk. It puts every channel the pedal plays on its own output (The Pedal) and builds the band's in-ear mixes (The In-Ears).",
@@ -707,4 +710,33 @@ PROJECTS = {
              "href": "/upcoming/#wave", "go": "How it works"}]},
     ],
     "note": "The dates are estimates and can move. I'll keep this page up to date.",
+}
+
+
+# (10.3) Central Pad Pedal: the pads-only pedal - its own page, /pad-pedal/ (make-site.py pad_pedal). Not for sale yet:
+# no price, no buy button, just the email list.
+PAD_PEDAL = {
+    "name": "Central Pad Pedal",
+    "when": "Coming mid 2027",
+    "title": "A pedal that only does pads",
+    "lede": "Pick a key, press Start, and a pad fades in under the band. Press Next and it moves to the next song's key. "
+            "That's the whole idea. It has the same pads as the Central Pedal, and it plays your own from a USB stick.",
+    "intro": [
+        "A lot of worship leaders don't need tracks, charts or a guitar rig at their feet. They need a pad that's in the right key and "
+        "doesn't cut out between songs. So I built a smaller pedal that does just that.",
+        "It has four footswitches, one slider for the volume and a 3.5-inch touch screen for everything else. You can set it up in a "
+        "couple of minutes and forget about it for the rest of the service.",
+    ],
+    "features": [
+        ("Four footswitches", "Previous, Start, Stop and Next, in that order along the front. The screen shows what each one will do before you press it."),
+        ("Any key, no list needed", "With no song list, Previous and Next move the pad down or up a half step. Tap the key on the screen to jump straight to one."),
+        ("Or make a song list", "Add the songs for Sunday, each with its own key and pad. Then Previous and Next step through them."),
+        ("Nothing cuts out", "Changing the key, the song or the pad fades across. Stop fades out, and pressing Stop again cuts it right away."),
+        ("A real volume slider", "One 60 mm slider on top for the level, so you're not digging through a menu mid-song."),
+        ("The Central Pedal's pads", "The same built-in pads as the Central Pedal, Central Pads with a sound plan, and your own pad files from a USB stick. One file is enough: it plays in every key."),
+        ("Two outputs", "Left/mono and right on ¼-inch jacks, straight to your sound board."),
+        ("Plug in and play", "The pedal itself needs no account and no key. Wi-Fi is only for updates and Central Pads downloads."),
+    ],
+    "shots": ["pad-pedal-screen-playing", "pad-pedal-screen-songs", "pad-pedal-screen-keys"],
+    "note": "It isn't for sale yet, and some details will change before it ships. I'll share the price when it's closer.",
 }

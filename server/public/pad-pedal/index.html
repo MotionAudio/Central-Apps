@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Central Pad Pedal: just pads, in any key | Motion Audio</title>
+<meta name="description" content="A pedal that only does pads: four footswitches, a volume slider and a touch screen. Any key, a song list, the Central Pedal&#x27;s pads and your own. Coming mid 2027.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="%PUBLIC_URL%/pad-pedal/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Motion Audio"><meta property="og:title" content="Central Pad Pedal: just pads, in any key | Motion Audio">
+<meta property="og:description" content="A pedal that only does pads: four footswitches, a volume slider and a touch screen. Any key, a song list, the Central Pedal&#x27;s pads and your own. Coming mid 2027.">
+<meta property="og:image" content="%PUBLIC_URL%/img/og/pad-pedal.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="%PUBLIC_URL%/pad-pedal/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/central-tokens.css">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site-pages.css">
+<script src="https://js.stripe.com/dahlia/stripe.js" async></script>
+</head>
+<body data-page="pad-pedal">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/" style="color:var(--ink)"><span style="color:var(--brass)"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path d="M6,80 C24,80 22.2,20 36,20 C49.8,20 48,80 66,80"/><path d="M34,80 C52,80 50.2,20 64,20 C77.8,20 76,80 94,80"/></g></svg></span>Motion Audio</a>
+  <nav id="siteNav" aria-label="Main">
+    <span class="nav-main" id="navMain">
+      <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="ddApps">Apps</button><div class="dd-panel" id="ddApps"><a href="/apps/pedal/"><img src="/brand/central-pedal.svg" alt=""><b>Central Pedal</b><span>The pedal at the worship leader&#x27;s feet</span></a><a href="/apps/pedal-control/"><img src="/brand/central-pedal-control.svg" alt=""><b>Central Pedal Control</b><span>Get the pedal ready from home</span></a><a href="/apps/control/"><img src="/brand/central-control.svg" alt=""><b>Central Control</b><span>The desk runs the whole service</span></a><a href="/apps/usage/"><img src="/brand/central-usage.svg" alt=""><b>Central Usage</b><span>Each musician&#x27;s chart, sound and mix</span></a><a href="/apps/services/"><img src="/brand/central-services.svg" alt=""><b>Central Services</b><span>Who&#x27;s serving, sorted</span></a><a href="/apps/production/"><img src="/brand/central-production.svg" alt=""><b>Central Production</b><span>Make tracks, pads, sounds and plugins</span></a><a class="dd-all" href="/apps/">Compare the apps: which ones do we need?</a></div></div>
+      <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="ddSounds">Sounds</button><div class="dd-panel" id="ddSounds"><a href="/sounds/keys/"><span class="sw" aria-hidden="true">Ke</span><b>Central Keys</b><span>Pianos, organs, mallets, pads and synths</span></a><a href="/sounds/instrument/"><span class="sw" aria-hidden="true">In</span><b>Central Instrument</b><span>Bass, guitar, strings, brass, drums and loops</span></a><a href="/sounds/pads/"><span class="sw" aria-hidden="true">Pa</span><b>Central Pads</b><span>Pads in every key for the pad pedal</span></a><a href="/sounds/plugins/"><span class="sw" aria-hidden="true">Pl</span><b>Central Plugins</b><span>Better effects on every track, pad and bus</span></a><a href="/sounds/pedals/"><span class="sw" aria-hidden="true">Pe</span><b>Central Pedals</b><span>Guitar pedals and amp cabinets</span></a><a href="/sounds/utility/"><span class="sw" aria-hidden="true">Ut</span><b>Central Utility</b><span>Backgrounds, slide themes, clicks and looks</span></a><a href="/sounds/tracks/"><span class="sw" aria-hidden="true">Tr</span><b>Central Tracks Unlimited</b><span>Every track in the library, every month</span></a><a class="dd-all" href="/sounds/">All sounds and packs</a></div></div>
+      <a href="/upcoming/" data-edit="nav.upcoming">Upcoming</a><a href="/projects/" data-edit="nav.projects">Projects</a><a href="/pricing/" data-edit="nav.store">Pricing</a><a href="/#tracks" data-edit="nav.tracks">Central Tracks</a><a href="/create/" data-edit="nav.create">Make &amp; sell</a><a href="/#downloads" data-edit="nav.downloads">Downloads</a><a href="/help/" data-edit="nav.help">Help</a>
+    </span>
+    <span class="nav-end">
+    <a href="/#account" id="acctLink">Sign in</a>
+    <span class="acct-menu" id="acctMenu" hidden><button class="acct-icon" id="acctIcon" type="button" aria-label="Your account" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.6-4 4.6-6 8-6s6.4 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="acct-drop" id="acctDrop" role="menu" hidden><div class="acct-who" id="acctWho"></div><a href="/#account" role="menuitem">Account</a><a href="/#account-products" role="menuitem">My products</a><a href="/#purchases" role="menuitem">Purchases</a><a href="/#downloads" role="menuitem">Downloads</a><a href="/#account-help" role="menuitem">Help &amp; tickets</a><a href="/services/" role="menuitem">Central Services</a><a href="/production/" role="menuitem">Central Production</a><button type="button" role="menuitem" id="acctOut">Sign out</button></div></span>
+    <button class="btn ghost small cartbtn" id="cartBtn" type="button" aria-label="Cart">Cart <span class="count">0</span></button>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMain"><i aria-hidden="true"></i>Menu</button>
+    </span>
+  </nav>
+</div></header>
+<div class="salebar" id="saleBar" hidden></div>
+<main id="main">
+<section class="page-hero on-stage"><div class="wrap hero2">
+  <div><div class="crumbs"><a href="/projects/">Projects</a><span>Central Pad Pedal</span></div>
+  <h1 data-edit="padpedal.title">A pedal that only does pads</h1>
+  <p class="lede" data-edit="padpedal.lede">Pick a key, press Start, and a pad fades in under the band. Press Next and it moves to the next song&#x27;s key. That&#x27;s the whole idea. It has the same pads as the Central Pedal, and it plays your own from a USB stick.</p>
+  <div><span class="chip" style="background:var(--brass);color:#111;border-color:transparent">Coming mid 2027</span></div>
+  <div class="ctas"><a class="btn brass" href="#launch-list">Get updates by email</a><a class="btn ghost" href="#features">What it does</a></div></div>
+  <figure><img src="/img/apps/pad-pedal/render-hero.webp" alt="Central Pad Pedal from the front left: a 3D render of a black pedal with four silver footswitches marked PREV, START, STOP and NEXT in gold, a gold volume slider, and a small touch screen showing the key A and the pad playing." width="2000" height="1250" fetchpriority="high" decoding="async"></figure>
+</div></section>
+<section class="pg" id="features"><div class="wrap"><div class="pg-head"><h2>Central Pad Pedal</h2></div>
+  <div class="cb-text"><p>A lot of worship leaders don&#x27;t need tracks, charts or a guitar rig at their feet. They need a pad that&#x27;s in the right key and doesn&#x27;t cut out between songs. So I built a smaller pedal that does just that.</p><p>It has four footswitches, one slider for the volume and a 3.5-inch touch screen for everything else. You can set it up in a couple of minutes and forget about it for the rest of the service.</p></div>
+  <div class="facts" style="margin-top:1.4rem"><div class="fact"><h3>Four footswitches</h3><p class="muted">Previous, Start, Stop and Next, in that order along the front. The screen shows what each one will do before you press it.</p></div><div class="fact"><h3>Any key, no list needed</h3><p class="muted">With no song list, Previous and Next move the pad down or up a half step. Tap the key on the screen to jump straight to one.</p></div><div class="fact"><h3>Or make a song list</h3><p class="muted">Add the songs for Sunday, each with its own key and pad. Then Previous and Next step through them.</p></div><div class="fact"><h3>Nothing cuts out</h3><p class="muted">Changing the key, the song or the pad fades across. Stop fades out, and pressing Stop again cuts it right away.</p></div><div class="fact"><h3>A real volume slider</h3><p class="muted">One 60 mm slider on top for the level, so you&#x27;re not digging through a menu mid-song.</p></div><div class="fact"><h3>The Central Pedal&#x27;s pads</h3><p class="muted">The same built-in pads as the Central Pedal, Central Pads with a sound plan, and your own pad files from a USB stick. One file is enough: it plays in every key.</p></div><div class="fact"><h3>Two outputs</h3><p class="muted">Left/mono and right on ¼-inch jacks, straight to your sound board.</p></div><div class="fact"><h3>Plug in and play</h3><p class="muted">The pedal itself needs no account and no key. Wi-Fi is only for updates and Central Pads downloads.</p></div></div></div></section>
+<section class="pg band" id="screen"><div class="wrap"><div class="pg-head"><h2>The screen</h2><p>Everything the footswitches don&#x27;t do is a tap away.</p></div>
+  <div class="render-grid"><figure><img src="/img/apps/pad-pedal/screen-playing.webp" alt="The pad pedal&#x27;s screen: the key A in large gold letters, the song Goodness of God, 2 of 4, the pad sound Ambient Pad, a level bar, and the four footswitches along the bottom showing Way Maker, Playing, Stop and Build My Life." width="960" height="640" loading="lazy" decoding="async"><figcaption>The key, the song and the pad, and what each footswitch does next.</figcaption></figure><figure><img src="/img/apps/pad-pedal/screen-songs.webp" alt="The pad pedal&#x27;s song list: four songs, each with its key and pad, the second one highlighted." width="960" height="640" loading="lazy" decoding="async"><figcaption>A song list: Previous and Next step through it, key and pad together.</figcaption></figure><figure><img src="/img/apps/pad-pedal/screen-keys.webp" alt="The pad pedal&#x27;s twelve keys in a grid, with A picked." width="960" height="640" loading="lazy" decoding="async"><figcaption>Any key, one tap.</figcaption></figure></div></div></section>
+<section class="pg" id="launch-list"><div class="wrap" style="max-width:640px">
+  <p class="muted">It isn&#x27;t for sale yet, and some details will change before it ships. I&#x27;ll share the price when it&#x27;s closer.</p>
+  <form class="launch-list" data-launch-list="pad-pedal" novalidate><label class="ll-title" for="ll-pad-pedal">Get updates by email</label><p class="ll-text">Leave your email and I&#x27;ll let you know when the Central Pad Pedal is ready, plus what&#x27;s new at Motion Audio. You can leave the list anytime.</p><div class="ll-row"><input type="email" id="ll-pad-pedal" name="email" placeholder="you@yourchurch.org" autocomplete="email" required><button class="btn brass" type="submit">Sign me up</button></div><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="ll-msg" role="status"></p></form>
+</div></section>
+</main>
+<footer class="on-stage site-foot"><div class="wrap">
+  <div class="about"><a class="logo" href="/"><span style="color:var(--brass-hi)"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path d="M6,80 C24,80 22.2,20 36,20 C49.8,20 48,80 66,80"/><path d="M34,80 C52,80 50.2,20 64,20 C77.8,20 76,80 94,80"/></g></svg></span>Motion Audio</a>
+    <p class="apps" data-edit="footer.about">I make Central for church worship and production teams. If you've got a question or something isn't working, email us and we'll write back.</p>
+    <a class="mail" href="mailto:support@motionaudio.org">support@motionaudio.org</a></div>
+  <div><h4>Apps</h4><ul><li><a href="/apps/pedal/">Central Pedal</a></li><li><a href="/apps/pedal-control/">Central Pedal Control</a></li><li><a href="/apps/control/">Central Control</a></li><li><a href="/apps/usage/">Central Usage</a></li><li><a href="/apps/services/">Central Services</a></li><li><a href="/apps/production/">Central Production</a></li><li><a href="/apps/">Compare the apps</a></li><li><a href="/upcoming/">Upcoming</a></li><li><a href="/projects/">Projects</a></li></ul></div>
+  <div><h4>Sounds</h4><ul><li><a href="/sounds/keys/">Central Keys</a></li><li><a href="/sounds/instrument/">Central Instrument</a></li><li><a href="/sounds/pads/">Central Pads</a></li><li><a href="/sounds/plugins/">Central Plugins</a></li><li><a href="/sounds/pedals/">Central Pedals</a></li><li><a href="/sounds/utility/">Central Utility</a></li><li><a href="/sounds/tracks/">Central Tracks Unlimited</a></li></ul></div>
+  <div><h4>Buy</h4><ul><li><a href="/pricing/">Pricing</a></li><li><a href="/pricing/#packsTop">Church packs</a></li><li><a href="/pricing/#plans">Sound plans</a></li><li><a href="/#tracks">Central Tracks</a></li><li><a href="/create/">Make &amp; sell</a></li><li><a href="/#downloads">Downloads</a></li><li><a href="/#account-products">My products</a></li></ul></div>
+  <div><h4>Help</h4><ul><li><a href="/help/">Help Center</a></li><li><a href="/help/#contact">Contact support</a></li><li><a href="/help/install.html">Install the apps</a></li><li><a href="/help/accounts.html">How accounts work</a></li><li><a href="/status/">Status</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/refunds">Refunds</a></li></ul></div>
+  <div class="fine" data-edit="footer.fine">&copy; 2026 Motion Audio. Prices in US dollars, tax included.</div>
+</div></footer>
+<div id="modalHost"></div>
+<script src="/edit.js"></script><script src="/previews.js"></script><script src="/app.js"></script><script src="/site-nav.js"></script>
+</body>
+</html>
