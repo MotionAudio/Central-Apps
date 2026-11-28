@@ -738,5 +738,6 @@ PAD_PEDAL = {
         ("Plug in and play", "The pedal itself needs no account and no key. Wi-Fi is only for updates and Central Pads downloads."),
     ],
     "shots": ["pad-pedal-screen-playing", "pad-pedal-screen-songs", "pad-pedal-screen-keys"],
-    "note": "It isn't for sale yet, and some details will change before it ships. I'll share the price when it's closer.",
+    "price": "It'll be $250, paid once, with its software already on it. It never needs a key.",
+    "note": "It isn't for sale yet, and some details will change before it ships.",
 }

@@ -417,20 +417,21 @@ def pad_pedal():
     """/pad-pedal/: Central Pad Pedal, the pads-only pedal - what it does, the screen, coming mid 2027 (no price, no buy
     button: the email list)"""
     P = C.PAD_PEDAL
-    chip = f'<div><span class="chip" style="background:var(--brass);color:#111;border-color:transparent">{E(P["when"])}</span></div>'
     intro = "".join(f"<p>{E(x)}</p>" for x in P["intro"])
     feats = "".join(f'<div class="fact"><h3>{E(t)}</h3><p class="muted">{E(d)}</p></div>' for t, d in P["features"])
     shots = "".join(f'<figure>{shot_img(sid)}<figcaption>{E(SHOTS[sid]["caption"])}</figcaption></figure>' for sid in P["shots"] if sid in SHOTS)
     ll_text = "Leave your email and I'll let you know when the Central Pad Pedal is ready, plus what's new at Motion Audio. You can leave the list anytime."
     body = (f'<section class="page-hero on-stage"><div class="wrap hero2">\n  <div><div class="crumbs"><a href="/projects/">Projects</a><span>{E(P["name"])}</span></div>\n'
             f'  <h1 data-edit="padpedal.title">{E(P["title"])}</h1>\n  <p class="lede" data-edit="padpedal.lede">{E(P["lede"])}</p>\n'
-            f'  {chip}\n  <div class="ctas"><a class="btn brass" href="#launch-list">Get updates by email</a><a class="btn ghost" href="#features">What it does</a></div></div>\n'
+            f'  <div class="ctas"><span class=buybar>{price_of("pad-pedal", "one-time")}</span><button class="btn brass soon" type="button" data-add="pad-pedal" disabled>{E(P["when"])}</button><a class="btn ghost" href="#features">What it does</a></div></div>\n'
             f'  <figure>{shot_img("pad-pedal-render-hero", lazy=False, priority=True)}</figure>\n</div></section>\n'
             f'<section class="pg" id="features"><div class="wrap"><div class="pg-head"><h2>{E(P["name"])}</h2></div>\n'
             f'  <div class="cb-text">{intro}</div>\n  <div class="facts" style="margin-top:1.4rem">{feats}</div></div></section>\n'
             f'<section class="pg band" id="screen"><div class="wrap"><div class="pg-head"><h2>The screen</h2><p>Everything the footswitches don&#x27;t do is a tap away.</p></div>\n'
             f'  <div class="render-grid">{shots}</div></div></section>\n'
-            f'<section class="pg" id="launch-list"><div class="wrap" style="max-width:640px">\n  <p class="muted">{E(P["note"])}</p>\n'
+            f'<section class="pg" id="launch-list"><div class="wrap" style="max-width:640px">\n'
+            f'  <div class="fact"><h3>Get it</h3><div class=buybar>{price_of("pad-pedal", "one-time")}</div><p class="muted">{E(P["price"])}</p>'
+            f'<p class="muted">{E(P["note"])}</p><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn soon" type="button" data-add="pad-pedal" disabled>{E(P["when"])}</button></div></div>\n'
             f'  {launch_form("pad-pedal", ll_text)}\n</div></section>')
     OG_SHOT["pad-pedal"] = "pad-pedal-render-hero"
     page("pad-pedal/index.html", "pad-pedal", "Central Pad Pedal: just pads, in any key | Motion Audio",
