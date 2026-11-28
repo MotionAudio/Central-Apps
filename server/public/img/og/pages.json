@@ -102,6 +102,12 @@
   "shot": "pedal-render-hero"
  },
  {
+  "id": "pad-pedal",
+  "title": "Central Pad Pedal: just pads, in any key",
+  "kicker": "A pedal that only does pads: four footswitches, a volume slider and a touch screen. Any key, a song list, the Central Pedal's pads and your own. Coming mid 2027.",
+  "shot": "pad-pedal-render-hero"
+ },
+ {
   "id": "io",
   "title": "Central I/O: the control box, input boxes and output boxes",
   "kicker": "Three boxes for more outputs from the pedal, in-ears for the band and, from February 2028, a mix for every speaker with Central Wave. On Kickstarter in July 2027.",
