@@ -6,12 +6,6 @@
  * (second screen, NDI), the Instrument tab's audio and the lights' optional AI model. */
 const { app, BrowserWindow, Menu, ipcMain, shell, session, dialog } = require("electron");
 
-// Draw with the graphics card (all of Motion Audio's desktop apps): Chromium leaves a lot of Linux graphics drivers on
-// its blocklist and then draws everything on the CPU, which makes the app slow and busy. These turn the card on for
-// drawing, tiles and video. If a card's driver misbehaves (a black or flickering window), start the app with
-// CC_NO_GPU=1 or --no-gpu to draw on the CPU again.
-if (process.env.CC_NO_GPU === "1" || process.argv.includes("--no-gpu")) app.disableHardwareAcceleration();
-else for (const s of ["ignore-gpu-blocklist", "enable-gpu-rasterization", "enable-zero-copy"]) app.commandLine.appendSwitch(s);
 const path = require("node:path");
 const os = require("node:os");
 const http = require("node:http");
@@ -39,6 +33,28 @@ process.env.CU_APP_NAME = APP_NAME;   // (the name other gear sees: the audio en
 // Central Control keeps the settings folder it always had ("Central Usage", from before the 8.2 rename); Central Usage has its own
 if (!app.commandLine.hasSwitch("user-data-dir")) app.setPath("userData", path.join(app.getPath("appData"), EDITION === "usage" ? "Central Usage (musicians)" : "Central Usage"));
 app.setName(APP_NAME);
+
+// Drawing, on whatever computer this is (desktops, laptops, old and new graphics): the graphics card draws when it
+// can, so the app stays quick and the CPU is left for the audio. Linux: past Chromium's blocklist, which turns off
+// many drivers that work fine (Windows and macOS keep Chromium's own choice). If the graphics process crashes twice
+// in a run, this computer is marked (<user data>/gpu-off) and the app restarts drawing on the CPU from then on;
+// delete that file to try the card again. CC_NO_GPU=1 or --no-gpu draws on the CPU for one run.
+{
+  const gpuOffFile = path.join(app.getPath("userData"), "gpu-off");
+  let marked = false;
+  try { marked = require("node:fs").existsSync(gpuOffFile); } catch { /* (no user data folder yet) */ }
+  if (marked || process.env.CC_NO_GPU === "1" || process.argv.includes("--no-gpu")) app.disableHardwareAcceleration();
+  else {
+    if (process.platform === "linux") app.commandLine.appendSwitch("ignore-gpu-blocklist");
+    app.commandLine.appendSwitch("enable-gpu-rasterization");
+    let crashes = 0;
+    app.on("child-process-gone", (_e, d) => {
+      if (d.type !== "GPU" || d.reason === "clean-exit" || ++crashes < 2) return;
+      try { const fs = require("node:fs"); fs.mkdirSync(path.dirname(gpuOffFile), { recursive: true }); fs.writeFileSync(gpuOffFile, "the graphics process crashed twice on " + new Date().toISOString() + "\n"); } catch { /* (can't mark it: next run tries again) */ }
+      app.relaunch(); app.exit(0);
+    });
+  }
+}
 
 function createWindow() {
   win = new BrowserWindow({

@@ -8050,6 +8050,72 @@ class StemSplitter:
         except OSError:
             return False
 
+    @staticmethod
+    def free_memory_gb():
+        """Memory free for a split right now, in GB (None: can't tell)."""
+        try:
+            if sys.platform.startswith("linux"):
+                with open("/proc/meminfo") as handle:
+                    for line in handle:
+                        if line.startswith("MemAvailable:"):
+                            return int(line.split()[1]) / 1048576.0
+            elif sys.platform == "darwin":
+                out = subprocess.run(["vm_stat"], capture_output=True, text=True, timeout=5).stdout
+                page = int(re.search(r"page size of (\d+)", out).group(1))
+                free = sum(int(re.search(r"%s:\s+(\d+)" % k, out).group(1)) for k in ("Pages free", "Pages inactive", "Pages speculative"))
+                return free * page / 1073741824.0
+            elif os.name == "nt":
+                import ctypes
+
+                class MS(ctypes.Structure):
+                    _fields_ = [("len", ctypes.c_ulong), ("load", ctypes.c_ulong), ("total", ctypes.c_ulonglong), ("avail", ctypes.c_ulonglong),
+                                ("tpf", ctypes.c_ulonglong), ("apf", ctypes.c_ulonglong), ("tv", ctypes.c_ulonglong), ("av", ctypes.c_ulonglong), ("ae", ctypes.c_ulonglong)]
+                m = MS(); m.len = ctypes.sizeof(MS)
+                if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)):
+                    return m.avail / 1073741824.0
+        except Exception:
+            pass
+        return None
+
+    @staticmethod
+    def on_battery():
+        """True on a laptop running on its battery (then splits go easy: one job, so it stays cool and lasts)."""
+        try:
+            if sys.platform.startswith("linux"):
+                supplies = glob.glob("/sys/class/power_supply/*")
+                if not any(os.path.basename(p).upper().startswith("BAT") for p in supplies):
+                    return False
+                for p in supplies:
+                    try:
+                        if open(os.path.join(p, "type")).read().strip() == "Mains" and open(os.path.join(p, "online")).read().strip() == "1":
+                            return False
+                    except OSError:
+                        pass
+                return True
+            if sys.platform == "darwin":
+                return "Battery Power" in subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True, timeout=5).stdout
+            if os.name == "nt":
+                import ctypes
+
+                class PS(ctypes.Structure):
+                    _fields_ = [("ac", ctypes.c_byte), ("flag", ctypes.c_byte), ("pct", ctypes.c_byte), ("saver", ctypes.c_byte), ("life", ctypes.c_ulong), ("full", ctypes.c_ulong)]
+                ps = PS()
+                return bool(ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(ps))) and ps.ac == 0
+        except Exception:
+            pass
+        return False
+
+    def auto_jobs(self):
+        """How many Demucs jobs fit this computer when it splits on its CPU: a quarter of the cores, as memory allows
+        (about 2 GB each, with 2 GB left over), 1 on a battery or a Pi, never more than 4."""
+        if self.slow() or self.on_battery():
+            return 1
+        jobs = max(1, min(4, (os.cpu_count() or 2) // 4))
+        free = self.free_memory_gb()
+        if free is not None:
+            jobs = max(1, min(jobs, int((free - 2) // 2)))
+        return jobs
+
     def memory_gb(self):
         try:
             with open("/proc/meminfo") as handle:
@@ -8277,9 +8343,8 @@ class StemSplitter:
         if opts.get("clipMode") in ("rescale", "clamp"):
             a += ["--clip-mode", opts["clipMode"]]
         jobs = int(opts.get("jobs") or 0)
-        if jobs <= 1 and self.device(opts) == "cpu" and not self.slow():
-            # on a computer's CPU, use its cores: a quarter of them, 2 to 4 (each job holds its own copy of the model)
-            jobs = max(1, min(4, (os.cpu_count() or 2) // 4))
+        if jobs <= 1 and self.device(opts) == "cpu":
+            jobs = self.auto_jobs()   # (sized to this computer: cores, free memory, battery)
         if jobs > 1:
             a += ["-j", str(max(1, min(16, jobs)))]
         return a + [src]
@@ -8447,6 +8512,15 @@ class StemSplitter:
         if job["state"] == "cancelled":
             raise InterruptedError()
         if proc.returncode != 0:
+            # the graphics card ran out of memory (a small or busy card): the same step again on the CPU, sized to it
+            if "-d" in argv and argv[argv.index("-d") + 1] in ("cuda", "mps") and re.search(r"out of memory|OutOfMemory|HIP error|hipErrorOutOfMemory|MPS backend out of memory", job["log"], re.I):
+                i = argv.index("-d")
+                again = argv[:i + 1] + ["cpu"] + argv[i + 2:]
+                if "-j" not in again and self.auto_jobs() > 1:
+                    again = again[:-1] + ["-j", str(self.auto_jobs()), again[-1]]
+                job["log"] = (job["log"] + "The graphics card ran out of memory: doing it on the CPU instead.\n")[-4000:]
+                self._emit_job(job)
+                return self._run_step(job, again, done_w, weight, total_w, bars_expected, env)
             raise RuntimeError((job["log"].strip().splitlines() or ["stopped (exit %s)" % proc.returncode])[-1][:300])
 
     @staticmethod
