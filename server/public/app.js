@@ -144,6 +144,7 @@ const packs = [
 ];
 const products = [
   { id: "pedal", tag: "Built pedal", name: "Central Pedal", per: "one-time", icon: "central-pedal", desc: "Your pads, multitracks and click play from the pedal on the floor, and the other apps follow it.", pts: ["We build and test it before it ships", "The software is already on it, so it needs no key. It also comes with a P key for Central Pedal Control", "Ships to the US and Canada"] },
+  { id: "pad-pedal", tag: "Built pedal", name: "Central Pad Pedal", per: "one-time", icon: "central-pedal", art: "/img/apps/pad-pedal/render-hero.webp", desc: "Pads under every song from four footswitches and a 5-inch touch screen. The same pads as the Central Pedal, for a lot less.", pts: ["We build and test it before it ships", "The software is already on it, and it never needs a key", "Central Pedal Control can connect to it and switch between it and your other pedals", "Ships to the US and Canada"] },
   { id: "admin", tag: "A key", name: "Central Control", per: "per admin computer", icon: "central-control", pts: ["For whoever's at the desk. It runs the lights, lyrics and slides, the cameras and the in-ear mixes. Windows, macOS and Linux."] },
   { id: "user", tag: "U key", name: "Central Usage", per: "per musician", icon: "central-usage", pts: ["One for each musician. They get their chart, the lyrics, an instrument and their own in-ear mix, at church or at home. It runs on computers, phones and tablets.", "On a computer it'll load the plugins you already own, in VST3, Audio Units, CLAP or LV2."] },
   { id: "pedal-control", tag: "P key", name: "Central Pedal Control", per: "per device", icon: "central-pedal-control", pts: ["Get the songs, pads and setlist ready at home, then send them to the pedal. Windows, macOS, Linux, iPad, iPhone and Android."] },
@@ -162,8 +163,9 @@ const priceTag = (id, per) => `<div class="price">${saleOn(id) ? `<s>${dollars(p
 const addBtn = (p, cls, label) => P_(p.id) && P_(p.id).soon ? `<button class="btn${cls || ""} soon" data-add="${p.id}" disabled>${esc(P_(p.id).soon)}</button>` : `<button class="btn${cls || ""}" data-add="${p.id}">${label || (cart[p.id] ? "Add another" : "Add to cart")}</button>`;
 function pedalCard(p) {   // the built pedal: the wide row at the top of the store
   const k = "prod." + p.id;
-  const art = window.SiteContent ? window.SiteContent.img(k + ".img", "/img/apps/pedal/render-hero.webp") : "/img/apps/pedal/render-hero.webp";
-  return `<div class="pedal-row"><div class="art on-stage${/\.svg$/.test(art) ? "" : " photo"}"><img src="${art}" alt="Central Pedal" data-edit-img="${k}.img"></div>
+  const def = p.art || "/img/apps/pedal/render-hero.webp";
+  const art = window.SiteContent ? window.SiteContent.img(k + ".img", def) : def;
+  return `<div class="pedal-row"><div class="art on-stage${/\.svg$/.test(art) ? "" : " photo"}"><img src="${art}" alt="${esc(p.name)}" data-edit-img="${k}.img"></div>
     <div class="body"><div class="label" ${ed(k + ".tag")}>${T(k + ".tag", p.tag)}</div><h3 style="font-size:1.7rem" ${ed(k + ".name")}>${T(k + ".name", p.name)}</h3>
     <p style="color:var(--ink-2)" ${ed(k + ".desc")}>${T(k + ".desc", p.desc)}</p>
     <ul ${ed(k + ".pts")}>${window.SiteContent && window.SiteContent.has(k + ".pts") ? window.SiteContent.html(k + ".pts") : p.pts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
@@ -229,9 +231,10 @@ function renderRack() {
   const shown = (p) => P_(p.id) && !P_(p.id).hidden;
   renderSale(); fillPrices(); markSoon();
   const pb = $("#pedalBuy"), pk = $("#packs"), rk = $("#rack");
-  if (pb) pb.innerHTML = products.filter((p) => p.id === "pedal" && shown(p)).map(pedalCard).join("");
+  const isPedal = (p) => p.id === "pedal" || p.id === "pad-pedal";   // the built pedals: wide rows of their own
+  if (pb) pb.innerHTML = products.filter((p) => isPedal(p) && shown(p)).map(pedalCard).join("");
   if (pk) { pk.innerHTML = packs.filter(shown).map(packCard).join(""); pk.hidden = !pk.innerHTML; pk.style.setProperty("--n", packs.filter(shown).length); }
-  if (rk) rk.innerHTML = products.filter((p) => p.id !== "pedal" && shown(p)).map(rowCard).join("") + productionRow();
+  if (rk) rk.innerHTML = products.filter((p) => !isPedal(p) && shown(p)).map(rowCard).join("") + productionRow();
   renderPlanPrice(); renderPlans(); markPlanButtons();
   if (typeof window.onShopRender === "function") window.onShopRender();
 }
