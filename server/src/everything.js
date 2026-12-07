@@ -35,15 +35,27 @@ export const DOCS = [
   ["private", "hardware/pad-pedal/case/stl/", "Central Pad Pedal: the case to print (STL)"],
   ["private", "hardware/pedal/docs/", "Central Pedal rev E: start here, ordering and assembly"],
   ["private", "hardware/pedal/README.md", "Central Pedal rev E: the boards and case"],
+  ["private", "hardware/pad-pedal/renders/", "Central Pad Pedal: the pictures"],
+  ["private", "central-io/README.md", "Central I/O: start here"],
   ["private", "central-io/docs/manuals/", "Central I/O: the manuals"],
   ["private", "central-io/docs/SPECS.md", "Central I/O: the specs"],
   ["private", "central-io/docs/PRODUCTS.md", "Central I/O: the products"],
   ["private", "central-io/renders/", "Central I/O: the pictures"],
+  ["private", "central-io/hardware/DESIGN.md", "Central I/O: how the boxes are designed"],
+  ["private", "central-io/hardware/controller/BOARDS-PLAN.md", "Control Box: the boards"],
+  ["private", "central-io/hardware/controller/circuits.pdf", "Control Box: the circuits (PDF)"],
+  ["private", "central-io/hardware/controller/bom-rack.csv", "Control Box: parts list, rack version"],
+  ["private", "central-io/hardware/controller/bom-standalone.csv", "Control Box: parts list, standalone version"],
+  ["private", "hardware/input-box/README.md", "Input Box: start here"],
   ["private", "hardware/input-box/docs/", "Input Box: its documents"],
+  ["private", "central-io/hardware/output8/README.md", "Output Box: start here"],
   ["private", "central-io/hardware/output8/ASSEMBLY.md", "Output Box: assembly"],
   ["private", "apps/burner/README.md", "Central Burner: how to use it"],
   ["private", "docs/ARCHITECTURE.md", "The native software: how it's built"],
   ["private", "docs/PROTOCOL.md", "The link between the programs"],
+  ["private", "motion-studio/README.md", "Motion Studio: about it"],
+  ["private", "README.md", "The private repo: what's where"],
+  ["public", "README.md", "The public repo: what's where"],
   ["public", "INSTALL.md", "Installing the apps"],
   ["public", "release-notes/", "Release notes"],
 ];
@@ -75,7 +87,7 @@ async function list() {
   if (cache.data && Date.now() - cache.at < 60e3) return cache.data;
   const repos = [];
   for (const r of REPOS()) {
-    const out = { id: r.id, repo: r.repo, name: r.name, error: null, groups: [], docs: [] };
+    const out = { id: r.id, repo: r.repo, url: `https://github.com/${r.repo}`, name: r.name, error: null, groups: [], docs: [] };
     try {
       const rels = [];
       for (let page = 1; page <= 3; page++) {

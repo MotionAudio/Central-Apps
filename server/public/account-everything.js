@@ -28,7 +28,7 @@
     const parts = data.repos.map((rp) => {
       const groups = rp.groups.map((g) => { const h = g.releases.map((r) => release(rp.id, r)).join(""); return h ? `<h5 class="ev-g">${esc(g.name)}</h5>${h}` : ""; }).join("");
       const docs = rp.docs.map((d) => { const fs = d.files.filter((f) => hit(f.name) || hit(d.what)); return fs.length ? `<div class="ev-doc"><b>${esc(d.what)}</b><ul class="ev-files">${fs.map((f) => `<li><button class="btn small ghost" type="button" data-doc="${esc(f.path)}" data-repo="${esc(rp.id)}">Download</button> <span>${esc(f.name)}</span> <span class="muted">${size(f.bytes)}</span></li>`).join("")}</ul></div>` : ""; }).join("");
-      return `<section class="ev-repo"><h4>${esc(rp.name)} <span class="muted">${esc(rp.repo)}</span></h4>${rp.error ? '<div class="err">' + esc(rp.error) + "</div>" : ""}
+      return `<section class="ev-repo"><h4>${esc(rp.name)} <a class="muted" href="${esc(rp.url || "https://github.com/" + rp.repo)}" target="_blank" rel="noopener">${esc(rp.repo)} on GitHub</a></h4>${rp.error ? '<div class="err">' + esc(rp.error) + "</div>" : ""}
         ${docs ? '<h5 class="ev-g">Manuals, guides and drawings</h5>' + docs : ""}${groups || (rp.error ? "" : '<p class="muted">Nothing matches.</p>')}</section>`;
     }).join("");
     el.innerHTML = `<h3>Everything</h3><p class="muted">Every board file, manual, SD card, app and library Motion Audio keeps, with a direct download for each. Only you and your staff see this.</p>
