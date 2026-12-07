@@ -695,13 +695,13 @@ PROJECTS = {
              "line": "Just pads. Four footswitches, a volume slider and a small touch screen: start a pad in any key, step through the songs, fade it out. The same pads as the Central Pedal.",
              "href": "/pad-pedal/", "go": "See the pad pedal"}]},
         {"when": "July 2027", "note": "All three Central I/O boxes come out together on Kickstarter.", "items": [
-            {"id": "control-box", "name": "Central I/O Control Box", "chip": "On Kickstarter, July 2027", "img": _CB["hero"],
+            {"id": "control-box", "name": "Central I/O Control Box", "chip": "On Kickstarter, July 2027", "img": ("img/io/hero-control-box.webp", "The Control Box from the front left on a black studio floor: a black 1U rack box with one long screen showing eight in-ear mixes, a gold PAGE knob and CENTRAL in gold, a warm gold glow behind it."),
              "line": "The brain of Central I/O, at your sound desk. It puts every channel the pedal plays on its own output (The Pedal) and builds the band's in-ear mixes (The In-Ears).",
              "href": "/upcoming/", "go": "See the Control Box"},
-            {"id": "input-box", "name": "Central I/O Input Box", "chip": "On Kickstarter, July 2027", "img": _USES["in-ears"]["shot"],
+            {"id": "input-box", "name": "Central I/O Input Box", "chip": "On Kickstarter, July 2027", "img": ("img/io/hero-input-box.webp", "The Input Box from the front right on a black studio floor: a black 1U rack box with eight combo inputs numbered 1 to 8 in gold, a small screen with eight level meters and CENTRAL INPUT BOX 8 IN."),
              "line": "8 inputs, for mics, instruments and sound boards without AES67. You set the gain, the pad and phantom power from Central Control.",
              "href": "/io/#spec-input-box", "go": "See the specs"},
-            {"id": "output-box", "name": "Central I/O Output Box", "chip": "On Kickstarter, July 2027", "shot": "io-output8-rack-front",
+            {"id": "output-box", "name": "Central I/O Output Box", "chip": "On Kickstarter, July 2027", "img": ("img/io/hero-output-box.webp", "The Output Box straight on, on a black studio floor: a black 1U rack box with a gold-on-black screen of eight output meters and eight outputs marked OUT 1 to OUT 8."),
              "line": "8 balanced outputs, for the pedal's stems, in-ear mixes or the speakers in the room.",
              "href": "/io/#spec-output-box", "go": "See the specs"}]},
         {"when": "February 2028", "note": "A software addition for the Control Box.", "items": [
