@@ -724,7 +724,7 @@ PAD_PEDAL = {
     "intro": [
         "A lot of worship leaders don't need tracks, charts or a guitar rig at their feet. They need a pad that's in the right key and "
         "doesn't cut out between songs. So I built a smaller pedal that does just that.",
-        "It has four footswitches, one slider for the volume and a 3.5-inch touch screen for everything else. You can set it up in a "
+        "It has four footswitches, one slider for the volume and a 5-inch touch screen for everything else. You can set it up in a "
         "couple of minutes and forget about it for the rest of the service.",
     ],
     "features": [

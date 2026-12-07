@@ -640,14 +640,14 @@
   "id": "pad-pedal-render-hero",
   "app": "Central Pad Pedal",
   "file": "img/apps/pad-pedal/render-hero.webp",
-  "alt": "Central Pad Pedal from the front left: a 3D render of a black pedal with four silver footswitches marked PREV, START, STOP and NEXT in gold, a gold volume slider, and a small touch screen showing the key A and the pad playing.",
+  "alt": "Central Pad Pedal from the front left: a 3D render of a black pedal with a low deck holding four silver footswitches marked PREV, START, STOP and NEXT in gold, then a steeper face with a gold volume slider and a 5-inch touch screen showing the key A, raised rails down both sides and the name in gold along the top.",
   "caption": "Central Pad Pedal, rendered from its case design."
  },
  {
   "id": "pad-pedal-screen-playing",
   "app": "Central Pad Pedal",
   "file": "img/apps/pad-pedal/screen-playing.webp",
-  "alt": "The pad pedal's screen: the key A in large gold letters, the song Goodness of God, 2 of 4, the pad sound Ambient Pad, a level bar, and the four footswitches along the bottom showing Way Maker, Playing, Stop and Build My Life.",
+  "alt": "The pad pedal's screen: the key A in large gold letters, the song Goodness of God, 2 of 4, the pad sound Ambient Pad, a level bar, and the four footswitches along the bottom showing Way Maker, Start, Stopped and Build My Life.",
   "caption": "The key, the song and the pad, and what each footswitch does next."
  },
  {
