@@ -44,6 +44,7 @@ import argparse
 import asyncio
 import copy
 import datetime
+import glob
 import hashlib
 import uuid
 import hmac
@@ -8019,11 +8020,25 @@ class StemSplitter:
         exe = os.path.join(self.root, "env-sep", "Scripts", "audio-separator.exe") if os.name == "nt" else os.path.join(self.root, "env-sep", "bin", "audio-separator")
         return [exe] if os.path.isfile(exe) and os.path.isfile(os.path.join(self.root, "env-sep", ".separator-ok")) else None
 
+    @staticmethod
+    def amd_gpu():
+        """An AMD graphics card PyTorch's ROCm build can use (Linux: the amdgpu driver's /dev/kfd, and a card from AMD)."""
+        if not sys.platform.startswith("linux") or not os.path.exists("/dev/kfd"):
+            return False
+        for vendor in glob.glob("/sys/class/drm/card*/device/vendor"):
+            try:
+                if open(vendor).read().strip().lower() == "0x1002":
+                    return True
+            except OSError:
+                pass
+        return False
+
     def devices(self):
         out = ["cpu"]
         if sys.platform == "darwin" and os.uname().machine == "arm64":
             out.append("mps")
-        if shutil.which("nvidia-smi"):
+        # NVIDIA, or an AMD card once the ROCm PyTorch installed here has seen it work (.gpu-ok, written by Checking)
+        if shutil.which("nvidia-smi") or (self.amd_gpu() and os.path.isfile(os.path.join(self.root, "env", ".gpu-ok"))):
             out.append("cuda")
         return out
 
@@ -8125,6 +8140,8 @@ class StemSplitter:
             return self.cfg["packages"].split()
         if sys.platform == "darwin" and os.uname().machine == "x86_64":
             torch = ["torch==2.2.2", "torchaudio==2.2.2", "numpy<2"]   # (the last PyTorch for Intel Macs)
+        elif self.amd_gpu():
+            torch = ["torch==2.8.0", "torchaudio==2.8.0"]   # (the ROCm 6.4 build: Radeon RX 9000 cards need it)
         else:
             torch = ["torch==2.5.1", "torchaudio==2.5.1"]
         return torch + ["demucs==4.0.1", "soundfile"]
@@ -8146,10 +8163,12 @@ class StemSplitter:
                 pkgs = self.packages()
                 torch = [p for p in pkgs if p.split("=")[0].split("<")[0] in ("torch", "torchaudio")]
                 rest = [p for p in pkgs if p not in torch]
-                cuda = "cuda" in self.devices()
+                cuda = bool(shutil.which("nvidia-smi"))
+                amd = not cuda and self.amd_gpu()
                 if torch and sys.platform != "darwin" and not cuda and not self.cfg.get("packages"):
-                    self.install_state["step"] = "Installing PyTorch (CPU)"
-                    self._run([uv, "pip", "install", "--python", py, "--index-url", "https://download.pytorch.org/whl/cpu"] + torch, env)
+                    # an AMD card: the ROCm build (the card does the work); else the CPU build (no 2 GB of CUDA)
+                    self.install_state["step"] = "Installing PyTorch (AMD graphics card)" if amd else "Installing PyTorch (CPU)"
+                    self._run([uv, "pip", "install", "--python", py, "--index-url", "https://download.pytorch.org/whl/" + ("rocm6.4" if amd else "cpu")] + torch, env)
                     pkgs = rest
                 self.install_state["step"] = "Installing Demucs"
                 self._run([uv, "pip", "install", "--python", py] + pkgs, env)
@@ -8157,6 +8176,13 @@ class StemSplitter:
                 self._run([py, "-c", "import demucs.separate, torch; print('demucs ok, torch', torch.__version__)"], env)
                 with open(os.path.join(envdir, ".demucs-ok"), "w") as handle:
                     handle.write(time.strftime("%Y-%m-%d %H:%M"))
+                if amd:   # (does the card really work with it? if not, splitting stays on the CPU)
+                    try:
+                        self._run([py, "-c", "import torch, sys; ok = torch.cuda.is_available(); print('GPU:', torch.cuda.get_device_name(0) if ok else 'none'); sys.exit(0 if ok else 3)"], env)
+                        with open(os.path.join(envdir, ".gpu-ok"), "w") as handle:
+                            handle.write(time.strftime("%Y-%m-%d %H:%M"))
+                    except Exception:
+                        pass
                 # the best-quality models (RoFormer, MDX23C, DrumSep): audio-separator in a Python of its own, with the
                 # PyTorch it wants (Demucs keeps its pinned one). If it can't install here (an old Intel Mac), Demucs alone works.
                 self.install_state["step"] = "Installing the best-quality models (audio-separator)"
@@ -8166,7 +8192,8 @@ class StemSplitter:
                     self._run([uv, "venv", "--python", self.cfg.get("python") or "3.11", "--seed", sepdir], env)
                     spy = os.path.join(sepdir, "Scripts", "python.exe") if os.name == "nt" else os.path.join(sepdir, "bin", "python")
                     if sys.platform != "darwin" and not cuda:
-                        self._run([uv, "pip", "install", "--python", spy, "--index-url", "https://download.pytorch.org/whl/cpu", "torch", "torchaudio"], env)
+                        gpu = amd and os.path.isfile(os.path.join(envdir, ".gpu-ok"))
+                        self._run([uv, "pip", "install", "--python", spy, "--index-url", "https://download.pytorch.org/whl/" + ("rocm6.4" if gpu else "cpu")] + (["torch==2.8.0", "torchaudio==2.8.0"] if gpu else ["torch", "torchaudio"]), env)
                     self._run([uv, "pip", "install", "--python", spy, "audio-separator[%s]" % ("gpu" if cuda else "cpu")], env)
                     self._run([spy, "-c", "import audio_separator.separator; print('audio-separator ok')"], env)
                     with open(os.path.join(sepdir, ".separator-ok"), "w") as handle:
@@ -8249,8 +8276,12 @@ class StemSplitter:
             a += ["--float32"]
         if opts.get("clipMode") in ("rescale", "clamp"):
             a += ["--clip-mode", opts["clipMode"]]
-        if opts.get("jobs"):
-            a += ["-j", str(max(1, min(16, int(opts["jobs"]))))]
+        jobs = int(opts.get("jobs") or 0)
+        if jobs <= 1 and self.device(opts) == "cpu" and not self.slow():
+            # on a computer's CPU, use its cores: a quarter of them, 2 to 4 (each job holds its own copy of the model)
+            jobs = max(1, min(4, (os.cpu_count() or 2) // 4))
+        if jobs > 1:
+            a += ["-j", str(max(1, min(16, jobs)))]
         return a + [src]
 
     def device(self, opts):

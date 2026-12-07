@@ -4,6 +4,13 @@
  * Updates: it looks every time it opens (and once a day); a new version found when it opens installs by itself after
  * a 10-second notice in the window (⚙ App turns that off). Everything is on the website, so an update loses nothing. */
 const { app, BrowserWindow, Menu, shell, ipcMain, dialog } = require("electron");
+
+// Draw with the graphics card (all of Motion Audio's desktop apps): Chromium leaves a lot of Linux graphics drivers on
+// its blocklist and then draws everything on the CPU, which makes the app slow and busy. These turn the card on for
+// drawing, tiles and video. If a card's driver misbehaves (a black or flickering window), start the app with
+// CC_NO_GPU=1 or --no-gpu to draw on the CPU again.
+if (process.env.CC_NO_GPU === "1" || process.argv.includes("--no-gpu")) app.disableHardwareAcceleration();
+else for (const s of ["ignore-gpu-blocklist", "enable-gpu-rasterization", "enable-zero-copy"]) app.commandLine.appendSwitch(s);
 const { Updater } = require("./updater");
 const path = require("node:path");
 
