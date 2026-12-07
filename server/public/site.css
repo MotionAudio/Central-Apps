@@ -590,3 +590,15 @@ nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
 .owner-box ul{margin:0;padding-left:1.1rem;display:grid;gap:.45rem}
 .owner-box .btn.small{min-height:36px;margin:.15rem 0}
 .owner-box code{white-space:nowrap}
+
+/* Account → Everything (staff downloads) */
+#everythingCard .ev-bar { display: flex; gap: .5rem; margin: .6rem 0 1rem; }
+#everythingCard .ev-bar input { flex: 1; }
+#everythingCard .ev-repo { margin-top: 1.2rem; }
+#everythingCard .ev-repo h4 { font-size: 1.05rem; margin-bottom: .3rem; }
+#everythingCard .ev-g { margin: 1rem 0 .4rem; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--brass, #b8913a); }
+#everythingCard details.ev-rel { border: 1px solid var(--line, #e3e3e3); border-radius: 10px; padding: .45rem .7rem; margin: .35rem 0; }
+#everythingCard details.ev-rel summary { cursor: pointer; }
+#everythingCard .ev-files { list-style: none; padding: 0; margin: .5rem 0 .2rem; display: grid; gap: .3rem; }
+#everythingCard .ev-files li { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; font-size: .9rem; }
+#everythingCard .ev-doc { margin: .45rem 0; }

@@ -21,6 +21,7 @@
     ["billing", "Billing", ["billingCard"]],
     ["help", "Help & tickets", ["helpCard"]],   // (10.3)
     ["review", "Review", ["reviewCard"]],
+    ["everything", "Everything (downloads)", ["everythingCard"]],   // (staff: every board file, manual, SD card and app, a direct download each)
     ["builds", "Pedal builds", ["buildsCard"]],   // (rev E: the owner's private pedal software, images and firmware)
     ["burn", "Device codes", ["burnCard"]],   // (the Central Burner: every device's code, the zips, who can burn)
     ["staff", "Staff", ["editHowCard", "supportDeskCard", "statusCard", "staffCard", "reviewersCard", "opsCard", "saleCard", "pricesCard", "codesCard", "relCard", "editorsCard", "defKeysCard"]],
