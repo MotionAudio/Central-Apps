@@ -2,6 +2,10 @@
 
 The short version of what changed in each release, newest first. Most versions also have their own page in this folder with the full notes.
 
+### 10.8.2
+
+Updates come from MotionAudio/Central-Apps again: 10.8.1's new address (motionaudioorg-web/Central-Apps) was for a move that didn't go ahead, and a saved copy of it changes back by itself. Devices still on 10.8.1 find 10.8.2 at the address they look at.
+
 ### 10.8.1
 
 Updates now come from Motion Audio's new home on GitHub (motionaudioorg-web/Central-Apps); a saved old address moves to it by itself. The 3.5" 640×480 HDMI touch screen shows in the screen list even when the list file is missing.
