@@ -19,7 +19,7 @@ permissions:
   contents: write
 concurrency:
   group: release
-  cancel-in-progress: false
+  cancel-in-progress: true   # (10.8.1, the last release from this repo: a newer push replaces a run)
 jobs:
   version:
     runs-on: ubuntu-22.04

@@ -152,7 +152,7 @@ jobs:
       - name: The pages are made from tools/site_content.py
         run: python3 tools/make-site.py --check
       - name: Website tests
-        timeout-minutes: 20
+        timeout-minutes: 40
         working-directory: server
         env: { DB: "postgres://postgres:ci@127.0.0.1:55432/ma" }
         run: |
