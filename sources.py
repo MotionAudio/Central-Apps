@@ -720,7 +720,8 @@ class Updater:
     settings live in the data folder, which an update never touches."""
 
     API = "https://api.github.com"
-    DEFAULT_REPO = "MotionAudio/Central-Apps"
+    DEFAULT_REPO = "motionaudioorg-web/Central-Apps"
+    OLD_REPOS = ("motionaudio/central-apps",)   # where the official releases used to be (10.8.0 and before): moved to DEFAULT_REPO
 
     def __init__(self, path, current, download_dir, api=None):
         self.path = path
@@ -733,6 +734,8 @@ class Updater:
                 self.cfg.update(json.load(fh))
         except (OSError, ValueError):
             pass
+        if str(self.cfg.get("repo") or "").strip().strip("/").lower() in self.OLD_REPOS:   # the old home of the official releases: the new one
+            self.cfg["repo"] = ""
         if not self.cfg.get("repo"):   # where the official releases are published (Settings → Software updates can change it)
             self.cfg["repo"] = os.environ.get("CC_UPDATE_REPO", self.DEFAULT_REPO)
         self.latest = None
@@ -744,6 +747,8 @@ class Updater:
             if k in cfg:
                 self.cfg[k] = cfg[k] if k == "repo" else bool(cfg[k])
         self.cfg["repo"] = re.sub(r"^https?://github\.com/", "", str(self.cfg.get("repo") or "").strip()).strip("/") or self.DEFAULT_REPO   # empty = the official releases
+        if self.cfg["repo"].lower() in self.OLD_REPOS:
+            self.cfg["repo"] = self.DEFAULT_REPO
         self._write()
         return self.status()
 

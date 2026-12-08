@@ -17,7 +17,7 @@ const deb = Buffer.from("!<arch>\nfake central-services 9.5.0\n");
 const gh = http.createServer((req, res) => {
   const base = "http://127.0.0.1:" + gh.address().port, send = (b, type) => { res.writeHead(200, { "Content-Type": type || "application/json" }); res.end(b); };
   const rel = (r) => (req.url.includes("?") ? [r] : r);   // (the updater reads the list of releases; older tools the newest one)
-  if (req.url === "/repos/MotionAudio/Central-Apps/releases/latest" || req.url.startsWith("/repos/MotionAudio/Central-Apps/releases?")) return send(JSON.stringify(rel({ tag_name: "v9.5.0", body: "Schedules", assets: [
+  if (/^\/repos\/(MotionAudio|motionaudioorg-web)\/Central-Apps\/releases(\/latest$|\?)/.test(req.url)) return send(JSON.stringify(rel({ tag_name: "v9.5.0", body: "Schedules", assets: [
     { name: "central-services-9.5.0-amd64.deb", browser_download_url: base + "/dl/deb" }, { name: "central-services-9.5.0-x86_64.AppImage", browser_download_url: base + "/dl/ai" }, { name: "SHA256SUMS", browser_download_url: base + "/dl/sums" }] })));
   if (req.url === "/dl/sums") return send(crypto.createHash("sha256").update(deb).digest("hex") + "  central-services-9.5.0-amd64.deb\n", "text/plain");
   res.writeHead(404); res.end();

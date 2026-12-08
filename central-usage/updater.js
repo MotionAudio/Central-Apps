@@ -61,6 +61,10 @@ function get(url, { json = false, timeout = 30000, maxBytes = 900 * 1024 * 1024,
   });
 }
 
+// where Motion Audio publishes the official releases (since 10.8.1), and where they used to be
+const OFFICIAL_REPO = "motionaudioorg-web/Central-Apps";
+const OLD_REPOS = ["motionaudio/central-apps"];
+
 class Updater {
   /** product: the start of this app's file names, or several, newest first: ["CentralControl", "central-usage"] (Central
    *  Control: its files' name since 9.2.1, then the old one), "CentralUsage" (Central Usage), "central-pedal-control";
@@ -70,11 +74,13 @@ class Updater {
     this.file = path.join(dir, "updates.json");
     this.cfg = { repo: "", auto: true, autoInstall: true, lastCheck: 0, limit: null, limitText: "", everyone: [] };   // everyone: releases Motion Audio sent to every device (installed even past the limit)   // limit: the last full release this key gets (tenths, 94 = 9.4); null = any
     try { Object.assign(this.cfg, JSON.parse(fs.readFileSync(this.file, "utf8"))); } catch (_) { }
-    if (!this.cfg.repo) this.cfg.repo = process.env.CC_UPDATE_REPO != null ? process.env.CC_UPDATE_REPO : "MotionAudio/Central-Apps";   // the official releases
+    if (OLD_REPOS.includes(String(this.cfg.repo || "").trim().replace(/\/+$/, "").toLowerCase())) this.cfg.repo = "";   // the old home of the official releases (10.8.0 and before): the new one
+    if (!this.cfg.repo) this.cfg.repo = process.env.CC_UPDATE_REPO != null ? process.env.CC_UPDATE_REPO : OFFICIAL_REPO;   // the official releases
     this.latest = null; this.error = null; this.busy = false; this.progress = 0;
   }
   save(cfg) {
-    if (cfg && "repo" in cfg) this.cfg.repo = String(cfg.repo || "").trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/+$/, "") || (process.env.CC_UPDATE_REPO || "MotionAudio/Central-Apps");   // empty = the official releases
+    if (cfg && "repo" in cfg) this.cfg.repo = String(cfg.repo || "").trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/+$/, "") || (process.env.CC_UPDATE_REPO || OFFICIAL_REPO);   // empty = the official releases
+    if (cfg && "repo" in cfg && OLD_REPOS.includes(this.cfg.repo.toLowerCase())) this.cfg.repo = OFFICIAL_REPO;
     if (cfg && "auto" in cfg) this.cfg.auto = !!cfg.auto;
     if (cfg && "autoInstall" in cfg) this.cfg.autoInstall = !!cfg.autoInstall;
     if (cfg && "limit" in cfg) { this.cfg.limit = cfg.limit == null || cfg.limit === "" ? null : Number(cfg.limit); this.cfg.limitText = String(cfg.limitText || ""); }

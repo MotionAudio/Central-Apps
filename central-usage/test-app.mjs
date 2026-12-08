@@ -108,10 +108,20 @@ await check("updates: when the app opens and finds it, a new version installs by
   const st = await win.evaluate(() => CU.updates.status());
   assert.ok(!st.busy && await win.evaluate(() => !document.querySelector("#updAsk").open), "nothing installs");
 });
-await check("updates: an empty update source means the official releases (MotionAudio/Central-Apps)", async () => {
+await check("updates: an empty update source means the official releases (motionaudioorg-web/Central-Apps)", async () => {
   const { Updater } = require("./updater.js");
   const u = new Updater({ product: "central-usage", current: "1.2.0", dir: fs.mkdtempSync(path.join(os.tmpdir(), "cu-upd-")), api: API });
-  assert.equal(u.save({ repo: "" }).repo, process.env.CC_UPDATE_REPO || "MotionAudio/Central-Apps");
+  assert.equal(u.save({ repo: "" }).repo, process.env.CC_UPDATE_REPO || "motionaudioorg-web/Central-Apps");
+});
+await check("updates: settings saved with the old home of the releases (MotionAudio/Central-Apps) move to the new one", async () => {
+  const { Updater } = require("./updater.js");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cu-upd-"));
+  fs.writeFileSync(path.join(dir, "updates.json"), JSON.stringify({ repo: "MotionAudio/Central-Apps", auto: true }));
+  const env = process.env.CC_UPDATE_REPO; delete process.env.CC_UPDATE_REPO;
+  try {
+    assert.equal(new Updater({ product: "central-usage", current: "1.2.0", dir, api: API }).cfg.repo, "motionaudioorg-web/Central-Apps");
+    assert.equal(new Updater({ product: "central-usage", current: "1.2.0", dir, api: API }).save({ repo: "https://github.com/MotionAudio/Central-Apps" }).repo, "motionaudioorg-web/Central-Apps");
+  } finally { if (env != null) process.env.CC_UPDATE_REPO = env; }
 });
 await check("the updater only accepts a download whose checksum is in SHA256SUMS (redirects followed)", async () => {
   const { Updater } = require("./updater.js");

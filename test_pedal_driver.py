@@ -2058,7 +2058,10 @@ async def main():
         check("update source accepts a GitHub URL and keeps owner/repo", cfgm and cfgm["repo"] == "church/cc" and cfgm["current"] == driver_mod.APP_VERSION, cfgm)
         await send({"type": "updates", "action": "config", "config": {"repo": ""}})
         blank = await next_message(lambda m: m["type"] == "updateStatus", 3.0)
-        check("an empty update source goes back to the official releases (MotionAudio/Central-Apps)", blank and blank["repo"] == "MotionAudio/Central-Apps", blank)
+        check("an empty update source goes back to the official releases (motionaudioorg-web/Central-Apps)", blank and blank["repo"] == "motionaudioorg-web/Central-Apps", blank)
+        await send({"type": "updates", "action": "config", "config": {"repo": "MotionAudio/Central-Apps"}})
+        moved = await next_message(lambda m: m["type"] == "updateStatus", 3.0)
+        check("the old home of the official releases (MotionAudio/Central-Apps) becomes the new one", moved and moved["repo"] == "motionaudioorg-web/Central-Apps", moved)
         await send({"type": "updates", "action": "config", "config": {"repo": "church/cc"}})
         await next_message(lambda m: m["type"] == "updateStatus", 3.0)
         await send({"type": "updates", "action": "opened"})
@@ -2167,17 +2170,19 @@ async def main():
         check("an unknown screen is refused", not driver.set_touch_screen("nope")["ok"])
         # the screen list: read as UTF-8 even when the Pi's language leaves Python on plain ASCII; a missing one says so
         here_dir = os.path.dirname(os.path.abspath(driver_mod.__file__))
+        with open(os.path.join(here_dir, "screens.json"), encoding="utf-8") as handle:
+            SHIPPED_SCREENS = len(json.load(handle)["screens"])   # (however many screens.json lists)
         code = "import importlib.util,json,sys; s=importlib.util.spec_from_file_location('d', sys.argv[1]); d=importlib.util.module_from_spec(s); s.loader.exec_module(d); print(json.dumps([len(d.screens_catalog(sys.argv[2])['screens']), d.read_json(sys.argv[3], None) is not None]))"
         env_ascii = dict(os.environ, LC_ALL="xx_XX.UTF-8", LANG="xx_XX.UTF-8", PYTHONUTF8="0")
         res = subprocess.run([sys.executable, "-c", code, os.path.join(here_dir, "pedal-driver.py"), here_dir, os.path.join(here_dir, "screens.json")], env=env_ascii, capture_output=True, text=True, timeout=60)
-        check("the touch screen list loads on a Pi whose language isn't installed (Python on plain ASCII)", res.stdout.strip().endswith("[32, true]"), (res.stdout[-200:], res.stderr[-400:]))
+        check("the touch screen list loads on a Pi whose language isn't installed (Python on plain ASCII)", res.stdout.strip().endswith("[%d, true]" % SHIPPED_SCREENS), (res.stdout[-200:], res.stderr[-400:]))
         empty_dir = os.path.join(root, "no-screens")
         os.makedirs(empty_dir, exist_ok=True)
         real_file = driver_mod.__file__
         driver_mod.__file__ = os.path.join(empty_dir, "pedal-driver.py")
         miss = driver_mod.screens_catalog(empty_dir)
         driver_mod.__file__ = real_file
-        check("...and without screens.json the list built into the driver is used (it says why)", len(miss["screens"]) == 32 and "missing" in miss.get("fallback", ""), miss.get("fallback"))
+        check("...and without screens.json the list built into the driver is used (it says why)", len(miss["screens"]) == SHIPPED_SCREENS and "missing" in miss.get("fallback", ""), miss.get("fallback"))
         with open(os.path.join(here_dir, "screens.json"), encoding="utf-8") as handle:
             shipped = json.load(handle)
         check("the screen list built into the driver is the same as screens.json", json.loads(driver_mod.BUILTIN_SCREENS_JSON) == shipped)
