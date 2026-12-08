@@ -569,7 +569,7 @@
   }
   // (10.0) the Downloads page people are sent to: the website's own, once it's open (until then the Motion Audio download
   // page the releases keep)
-  function downloadsUrl() { return base() ? base() + "/#downloads" : "https://motionaudio.github.io/Central-Apps/"; }
+  function downloadsUrl() { return base() ? base() + "/#downloads" : "https://motionaudioorg-web.github.io/Central-Apps/"; }
   window.PPLicense = { downloadsUrl: downloadsUrl, init: init, update: update, complete: function () { return complete(); }, on: on, licensed: licensed, state: function () { return st; }, server: base, settingsHtml: settingsHtml, release: release, recheck: recheck, open: open,
     whenReady: function (f) { if (ready) f(); else waiters.push(f); }, deviceId: deviceId, pretty: pretty, app: function () { return app; },
     plans: plans, hasPlan: hasPlan, keeps: keeps, keepsList: keepsList, setBusy: setBusy, songBoundary: songBoundary, needs: needs, planName: function (id) { return PLAN_NAMES[id] || id; }, tracksUnlimited: tracksUnlimited,

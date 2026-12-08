@@ -157,7 +157,7 @@ ipcMain.handle("fixtures-open", async () => {
 
 // ---- (10.2) the fixture library of real lights: the copy that came with the app, or a newer one downloaded by "Update
 // the fixture library" (published with the libraries; tools/make-fixture-library.py makes it)
-const FIXTURE_LIB_URL = "https://github.com/MotionAudio/Central-Apps/releases/download/libraries/fixture-library.json.gz";
+const FIXTURE_LIB_URL = "https://github.com/motionaudioorg-web/Central-Apps/releases/download/libraries/fixture-library.json.gz";
 const fixtureLibFile = () => path.join(app.getPath("userData"), "fixture-library.json.gz");
 function bundledFixtureBuilt() { try { const m = /built: "(\d{4}-\d{2}-\d{2})"/.exec(fs.readFileSync(path.join(__dirname, "app", "fixtures", "fixture-library.js"), "utf8").slice(0, 600)); return m ? m[1] : ""; } catch (_) { return ""; } }
 function readFixtureLib(buf) { const j = JSON.parse(require("node:zlib").gunzipSync(buf).toString("utf8")); if (!j || j.format !== "central-fixtures" || !Array.isArray(j.fixtures) || j.fixtures.length < 100) throw new Error("that isn't a fixture library"); return j; }

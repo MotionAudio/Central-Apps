@@ -153,7 +153,7 @@ SOURCES = {
     "vcsl": {"text": "Versilian Community Sample Library (VCSL) - Versilian Studios", "license": "CC0 1.0",
              "url": "https://github.com/sgossner/VCSL/tree/%s" % VC.COMMIT},
     "made": {"text": "Made by Motion Audio (tools/make-samples.py: synthesised, no recording)", "license": "Motion Audio - free, in every app",
-             "url": "https://github.com/MotionAudio/central-apps/blob/main/tools/make-samples.py"},
+             "url": "https://github.com/motionaudioorg-web/Central-Apps/blob/main/tools/make-samples.py"},
 }
 
 # the kits (General MIDI keys): key -> [(sample name, coarse tune)] soft to hard, or a list of names

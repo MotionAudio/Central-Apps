@@ -38,7 +38,7 @@ the current section.
 
 ## Install
 
-Download from https://motionaudio.github.io/Central-Apps/ (first-run help there and in ../INSTALL.md).
+Download from https://motionaudioorg-web.github.io/Central-Apps/ (first-run help there and in ../INSTALL.md).
 
 * **Windows 10 / 11**: `central-usage-<v>-win-x64.exe` (More info → Run anyway the first time).
 * **macOS** (Apple Silicon or Intel): `central-usage-<v>-mac-arm64.dmg` / `-mac-x64.dmg`, drag to

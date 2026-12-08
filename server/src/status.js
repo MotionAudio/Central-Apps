@@ -16,7 +16,7 @@ import * as store from "./storage.js";
 function bad(msg, status = 400) { const e = new Error(msg); e.status = status; return e; }
 export const SERVICES = [["website", "Website"], ["signin", "Sign-in and accounts"], ["downloads", "Downloads (app updates and libraries)"], ["payments", "Payments"], ["storage", "Central Tracks storage"]];
 const SLOW_MS = 4000;
-const releasesApi = () => String(process.env.CC_UPDATE_API || "https://api.github.com/repos/MotionAudio/Central-Apps/releases/latest");
+const releasesApi = () => String(process.env.CC_UPDATE_API || "https://api.github.com/repos/motionaudioorg-web/Central-Apps/releases/latest");
 const stripeApi = () => String(process.env.STRIPE_API_URL || "https://api.stripe.com").replace(/\/+$/, "");
 
 async function timed(fn) { const t = Date.now(); try { const v = await fn(); return Object.assign({ ms: Date.now() - t }, v); } catch (e) { return { state: "down", ms: Date.now() - t, note: String(e.message || e).slice(0, 200) }; } }

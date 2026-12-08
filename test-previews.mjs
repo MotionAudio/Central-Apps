@@ -159,7 +159,7 @@ try {
     const html = await app.evaluate(() => PPCentralTracks.render());
     const urls = Array.from(html.matchAll(/data-pv="([^"]+)"/g)).map((m) => m[1]);
     assert.ok(urls.length >= 5, html.slice(0, 300));
-    assert.ok(urls.includes("https://github.com/MotionAudio/Central-Apps/releases/download/central-tracks/amazing-grace--amazing-grace-preview.mp3"), urls.join(" "));
+    assert.ok(urls.includes("https://github.com/motionaudioorg-web/Central-Apps/releases/download/central-tracks/amazing-grace--amazing-grace-preview.mp3"), urls.join(" "));
   });
   await check("no page errors in the app", async () => assert.deepEqual(errs2.filter((e) => !/AudioContext|NotAllowedError|play\(\)/.test(e)), []));
   await app.close();

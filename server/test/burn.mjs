@@ -40,7 +40,7 @@ const oidcJwk = Object.assign(oidc.publicKey.export({ format: "jwk" }), { kid: "
 const jwt = (claims, key = oidc.privateKey, kid = "test-kid") => {
   const enc = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
   const now = Math.floor(Date.now() / 1000);
-  const body = enc({ alg: "RS256", kid, typ: "JWT" }) + "." + enc(Object.assign({ iss: "https://token.actions.githubusercontent.com", aud: "motionaudio-burner", repository: "MotionAudio/central-native", ref_name: "pedal-v11.2.0", run_id: "77", iat: now, nbf: now - 5, exp: now + 300 }, claims));
+  const body = enc({ alg: "RS256", kid, typ: "JWT" }) + "." + enc(Object.assign({ iss: "https://token.actions.githubusercontent.com", aud: "motionaudio-burner", repository: "motionaudioorg-web/central-native", ref_name: "pedal-v11.2.0", run_id: "77", iat: now, nbf: now - 5, exp: now + 300 }, claims));
   return body + "." + crypto.sign("RSA-SHA256", Buffer.from(body), key).toString("base64url");
 };
 const gh = http.createServer((req, res) => {
@@ -48,7 +48,7 @@ const gh = http.createServer((req, res) => {
   ghCalls.push({ url: req.url, auth: req.headers.authorization || "", accept: req.headers.accept || "" });
   const rel = (tag, assets) => ({ tag_name: tag, draft: false, prerelease: false, published_at: "2026-11-16T10:00:00Z", assets });
   const a = (id, name, size, digest) => ({ id, name, size, updated_at: "2026-11-16T10:00:00Z", browser_download_url: "https://example.invalid/" + name, digest });
-  if (/\/repos\/MotionAudio\/central-native\/releases\?/.test(req.url)) {
+  if (/\/repos\/motionaudioorg-web\/central-native\/releases\?/.test(req.url)) {
     res.setHeader("Content-Type", "application/json");
     return res.end(JSON.stringify([
       rel("pedal-v11.1.0", [a(11, "central-pedal-11.1.0.zip", 1200, "sha256:" + "a".repeat(64)), a(12, "central-pedal-control-11.1.0.zip", 99), a(13, "central-burner-1.0.0-amd64.deb", 500)]),
@@ -107,7 +107,7 @@ try {
   // ---- the zips on GitHub
   const sw = (await j("GET", "/burn/software", null, staff)).body;
   const slot = (id) => (sw.slots || []).find((x) => x.slot === id) || {};
-  ok(sw.repo === "MotionAudio/central-native", "from the private repo by default", sw.repo);
+  ok(sw.repo === "motionaudioorg-web/central-native", "from the private repo by default", sw.repo);
   ok(slot("pedal").name === "central-pedal-11.1.0.zip" && slot("pedal").version === "11.1.0" && slot("pedal").sha256 === "a".repeat(64), "the newest pedal zip (and its SHA-256)", slot("pedal"));
   ok(slot("control-pedal").name === "central-io-pedal-11.0.0.zip" && slot("control-inears").asset === 3 && slot("control-wave").asset === 4, "the control box's three jobs", sw.slots);
   ok(slot("input").name === "central-input-1.0.0.zip" && slot("output").version === "1.0.2", "the input and output boxes");

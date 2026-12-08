@@ -6,11 +6,11 @@
 
 **A pedal for your pads and tracks, and apps for the rest of the worship team.**
 
-[![Latest release](https://img.shields.io/github/v/release/MotionAudio/Central-Apps?label=release&color=5de6b0)](https://github.com/MotionAudio/Central-Apps/releases/latest)
-[![Build](https://img.shields.io/github/actions/workflow/status/MotionAudio/Central-Apps/release.yml?branch=main&label=build)](https://github.com/MotionAudio/Central-Apps/actions)
+[![Latest release](https://img.shields.io/github/v/release/motionaudioorg-web/Central-Apps?label=release&color=5de6b0)](https://github.com/motionaudioorg-web/Central-Apps/releases/latest)
+[![Build](https://img.shields.io/github/actions/workflow/status/motionaudioorg-web/Central-Apps/release.yml?branch=main&label=build)](https://github.com/motionaudioorg-web/Central-Apps/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-75adff)](LICENSE)
 
-[**Download the apps**](https://motionaudio.github.io/Central-Apps/) · [All releases](https://github.com/MotionAudio/Central-Apps/releases/latest) · [Install guide](INSTALL.md) · [What's new](release-notes/HISTORY.md)
+[**Download the apps**](https://motionaudioorg-web.github.io/Central-Apps/) · [All releases](https://github.com/motionaudioorg-web/Central-Apps/releases/latest) · [Install guide](INSTALL.md) · [What's new](release-notes/HISTORY.md)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 I make Central for worship teams. The Central Pedal sits at the worship leader's feet and plays the pads, the multitracks and the click. Central Control runs the lights, slides, lyrics and in-ear mixes from the desk. Every musician gets their own chart and their own mix in Central Usage. This repository has all of it: the pedal's software, the six apps, the website and the tools that build them.
 
-If you just want to install something, go to the [download page](https://motionaudio.github.io/Central-Apps/). It works out which file your computer or phone needs. Every file is also on the [latest release](https://github.com/MotionAudio/Central-Apps/releases/latest).
+If you just want to install something, go to the [download page](https://motionaudioorg-web.github.io/Central-Apps/). It works out which file your computer or phone needs. Every file is also on the [latest release](https://github.com/motionaudioorg-web/Central-Apps/releases/latest).
 
 Sam
 
@@ -91,7 +91,7 @@ flowchart LR
 
 ## Getting started
 
-1. **Install the apps.** The [download page](https://motionaudio.github.io/Central-Apps/) picks the right file. [INSTALL.md](INSTALL.md) has the step-by-step for each system.
+1. **Install the apps.** The [download page](https://motionaudioorg-web.github.io/Central-Apps/) picks the right file. [INSTALL.md](INSTALL.md) has the step-by-step for each system.
 2. **Set up the pedal.** It arrives with its card in. Plug it in and set it up from your phone (below).
 3. **Get your songs ready** in Central Pedal Control, then press **⇪ Upload** and type the pedal's name and code.
 4. **Bring in the team.** The main admin installs Central Control, and the pedals and the musicians' devices pair with it.

@@ -13,8 +13,8 @@ import { requireStep } from "./signin.js";
 function bad(msg, status = 400) { const e = new Error(msg); e.status = status; return e; }
 const API = () => (process.env.EVERYTHING_GITHUB_API || process.env.BURN_GITHUB_API || "https://api.github.com").replace(/\/+$/, "");
 export const REPOS = () => [
-  { id: "private", repo: process.env.BURN_REPO || "MotionAudio/central-native", name: "Motion Audio hardware and pedal software (private)" },
-  { id: "public", repo: process.env.CC_UPDATE_REPO || "MotionAudio/Central-Apps", name: "The apps and the website (public)" },
+  { id: "private", repo: process.env.BURN_REPO || "motionaudioorg-web/central-native", name: "Motion Audio hardware and pedal software (private)" },
+  { id: "public", repo: process.env.CC_UPDATE_REPO || "motionaudioorg-web/Central-Apps", name: "The apps and the website (public)" },
 ];
 // what each release is, by its tag
 const GROUPS = [

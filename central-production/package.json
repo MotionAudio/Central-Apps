@@ -3,7 +3,7 @@
   "productName": "Central Production",
   "version": "10.8.1",
   "description": "Central Production: make tracks, loops, samples, pads, instruments, plugins and pedal boards for your church's apps.",
-  "homepage": "https://motionaudio.github.io/Central-Apps/",
+  "homepage": "https://motionaudioorg-web.github.io/Central-Apps/",
   "main": "main.js",
   "author": {
     "name": "MotionAudio",

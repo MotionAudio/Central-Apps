@@ -61,7 +61,7 @@ try {
     assert.match(await page.textContent("#pkgSettings"), /can't be checked yet/);
   });
   await check("the Downloads link: a stand-in until the website is online, then the website's own Downloads page", async () => {
-    assert.equal(await page.evaluate(() => PPLicense.downloadsUrl()), "https://motionaudio.github.io/Central-Apps/");
+    assert.equal(await page.evaluate(() => PPLicense.downloadsUrl()), "https://motionaudioorg-web.github.io/Central-Apps/");
     cfg = { server: "https://motion.test" }; await page.reload();
     assert.equal(await page.evaluate(() => PPLicense.downloadsUrl()), "https://motion.test/#downloads");
   });

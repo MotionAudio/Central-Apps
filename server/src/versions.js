@@ -4,8 +4,8 @@
 // Central Pedal Control (P) keys get updates forever. An app never stops working - it just doesn't install versions
 // past its key's coverage.
 // Versions are compared as "tenths": 9.4.2 -> 94. The current release comes from GitHub (the newest release of
-// MotionAudio/Central-Apps, looked up at most once an hour) or CURRENT_VERSION.
-const REPO = process.env.CC_UPDATE_REPO || "MotionAudio/Central-Apps";
+// motionaudioorg-web/Central-Apps, looked up at most once an hour) or CURRENT_VERSION.
+const REPO = process.env.CC_UPDATE_REPO || "motionaudioorg-web/Central-Apps";
 export const COVER_RELEASES = 10;   // ten full releases = one whole version (8.4 -> 9.4)
 
 export function tenths(v) {

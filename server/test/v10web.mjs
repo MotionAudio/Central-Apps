@@ -19,7 +19,7 @@ const FILES = ["CentralControl-10.0.0-win-x64.exe", "CentralControl-10.0.0-mac-a
   "CentralUsage-10.0.0-win-x64.exe", "CentralUsage-10.0.0.apk", "central-pedal-control-10.0.0-win-x64.exe", "central-pedal-control-10.0.0-android.apk", "central-services-10.0.0-mac-arm64.dmg", "SHA256SUMS"];
 const gh = http.createServer((req, res) => {
   if (!ghUp) { res.statusCode = 502; return res.end("down"); }
-  if (req.url === "/repos/MotionAudio/Central-Apps/releases/latest") { res.setHeader("Content-Type", "application/json"); return res.end(JSON.stringify({ tag_name: "v10.0.0", assets: FILES.map((n) => ({ name: n, size: 10, browser_download_url: "https://files.example/" + n })) })); }
+  if (req.url === "/repos/motionaudioorg-web/Central-Apps/releases/latest") { res.setHeader("Content-Type", "application/json"); return res.end(JSON.stringify({ tag_name: "v10.0.0", assets: FILES.map((n) => ({ name: n, size: 10, browser_download_url: "https://files.example/" + n })) })); }
   if (req.url === "/pages/install.sh") return res.end("#!/usr/bin/env bash\necho installing\n");
   if (req.url === "/libs/libraries-index.json") { res.setHeader("Content-Type", "application/json"); return res.end(JSON.stringify({ libraries: [{ id: "central-keys-library", plan: "keys", title: "Central Keys Library", version: "1.0", file: "central-keys-library-1.0.zip", size: 1000, sha256: "a".repeat(64) }] })); }
   res.statusCode = 404; res.end("{}");

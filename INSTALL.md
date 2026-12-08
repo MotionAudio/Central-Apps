@@ -1,6 +1,6 @@
 # Installing the Central apps
 
-The easiest way is the download page, **https://motionaudio.github.io/Central-Apps/**. Open it on the computer or phone you're installing on and it offers the right file. Every file is also on the [latest release](https://github.com/MotionAudio/Central-Apps/releases/latest) if you'd rather pick it yourself.
+The easiest way is the download page, **https://motionaudioorg-web.github.io/Central-Apps/**. Open it on the computer or phone you're installing on and it offers the right file. Every file is also on the [latest release](https://github.com/motionaudioorg-web/Central-Apps/releases/latest) if you'd rather pick it yourself.
 
 ## Which file is which
 
@@ -49,11 +49,11 @@ xattr -dr com.apple.quarantine "/Applications/Central Production.app"
 The quickest way is one line per app. Open a terminal (Ctrl+Alt+T on Ubuntu), paste the line for the app you want, press Enter, and type your password when it asks.
 
 ```bash
-curl -fsSL https://motionaudio.github.io/Central-Apps/install.sh | bash -s control         # Central Control
-curl -fsSL https://motionaudio.github.io/Central-Apps/install.sh | bash -s usage           # Central Usage
-curl -fsSL https://motionaudio.github.io/Central-Apps/install.sh | bash -s pedal-control   # Central Pedal Control
-curl -fsSL https://motionaudio.github.io/Central-Apps/install.sh | bash -s services        # Central Services
-curl -fsSL https://motionaudio.github.io/Central-Apps/install.sh | bash -s production      # Central Production
+curl -fsSL https://motionaudioorg-web.github.io/Central-Apps/install.sh | bash -s control         # Central Control
+curl -fsSL https://motionaudioorg-web.github.io/Central-Apps/install.sh | bash -s usage           # Central Usage
+curl -fsSL https://motionaudioorg-web.github.io/Central-Apps/install.sh | bash -s pedal-control   # Central Pedal Control
+curl -fsSL https://motionaudioorg-web.github.io/Central-Apps/install.sh | bash -s services        # Central Services
+curl -fsSL https://motionaudioorg-web.github.io/Central-Apps/install.sh | bash -s production      # Central Production
 ```
 
 It finds the newest version, checks the download against the release's checksums, and installs it with everything it needs. Ubuntu, Debian, Mint, Pop!_OS and similar get the `.deb`. Other Linux systems get the AppImage in `~/Applications` with a menu entry. Leave off the app name and it asks which one you want. Run the same line again any time to update by hand.
@@ -64,7 +64,7 @@ If you'd rather do it yourself, these always fetch the newest release. Paste one
 
 ```bash
 mkdir -p ~/Downloads/central && cd ~/Downloads/central
-NEWEST=$(wget -qO- https://api.github.com/repos/MotionAudio/Central-Apps/releases/latest)
+NEWEST=$(wget -qO- https://api.github.com/repos/motionaudioorg-web/Central-Apps/releases/latest)
 wget -O central-control.deb "$(echo "$NEWEST" | grep -o 'https://github.com/[^"]*CentralControl-[^"]*amd64\.deb')"
 sudo apt install ./central-control.deb
 sudo apt install pipewire-jack
@@ -76,7 +76,7 @@ The other apps work the same way with their own file names, and each one install
 
 ```bash
 cd ~/Downloads/central
-NEWEST=$(wget -qO- https://api.github.com/repos/MotionAudio/Central-Apps/releases/latest)
+NEWEST=$(wget -qO- https://api.github.com/repos/motionaudioorg-web/Central-Apps/releases/latest)
 wget -O central-pedal-control.deb "$(echo "$NEWEST" | grep -o 'https://github.com/[^"]*central-pedal-control-[^"]*amd64\.deb')"
 sudo apt install ./central-pedal-control.deb
 wget -O centralusage.deb "$(echo "$NEWEST" | grep -o 'https://github.com/[^"]*CentralUsage-[^"]*amd64\.deb')"
@@ -173,7 +173,7 @@ This is for people who build pedals. It takes 40 to 60 minutes the first time an
 
 ```bash
 mkdir -p ~/Downloads/central && cd ~/Downloads/central
-NEWEST=$(wget -qO- https://api.github.com/repos/MotionAudio/Central-Apps/releases/latest)
+NEWEST=$(wget -qO- https://api.github.com/repos/motionaudioorg-web/Central-Apps/releases/latest)
 wget -O central-control-source.zip "$(echo "$NEWEST" | grep -o 'https://github.com/[^"]*central-control-source\.zip')"
 rm -rf source && unzip -q central-control-source.zip -d source && cd source
 sudo WIFI_SSID="your network" WIFI_PASS="your password" bash build-image.sh

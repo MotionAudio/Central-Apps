@@ -1,4 +1,4 @@
-# The download page (docs/index.html) on GitHub Pages: https://motionaudio.github.io/Central-Apps/
+# The download page (docs/index.html) on GitHub Pages: https://motionaudioorg-web.github.io/Central-Apps/
 # It finds the newest release itself when it opens, so it only needs publishing when the page changes.
 # One-time setup: repository Settings -> Pages -> Source: "GitHub Actions".
 name: Download page

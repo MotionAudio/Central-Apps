@@ -1,6 +1,6 @@
 ## Which file do I need?
 
-The easiest way to get the right one is the download page, which picks it for you: https://motionaudio.github.io/Central-Apps/
+The easiest way to get the right one is the download page, which picks it for you: https://motionaudioorg-web.github.io/Central-Apps/
 
 If you'd rather choose here, find your app and your computer below. On a Mac, pick **mac-arm64** if it has an Apple chip (M1 or newer) and **mac-x64** if it's an older Intel Mac. If you're not sure, Apple menu → About This Mac tells you. On Linux, the **.deb** is for Ubuntu, Debian, Mint and Pop!_OS, and the **.AppImage** runs almost anywhere.
 
@@ -20,4 +20,4 @@ The other files are there for the apps and the pedal to update themselves, so yo
 - `central-control-source.zip` is the update for the Central Pedal itself. A pedal updates from Settings → Software updates & backup.
 - `SHA256SUMS` lists every file's checksum.
 
-The apps aren't signed yet, so Windows may show "Windows protected your PC" (click **More info** → **Run anyway**) and a Mac may say it can't check the app (go to System Settings → Privacy & Security and click **Open Anyway**). INSTALL.md has the details: https://github.com/MotionAudio/Central-Apps/blob/main/INSTALL.md
+The apps aren't signed yet, so Windows may show "Windows protected your PC" (click **More info** → **Run anyway**) and a Mac may say it can't check the app (go to System Settings → Privacy & Security and click **Open Anyway**). INSTALL.md has the details: https://github.com/motionaudioorg-web/Central-Apps/blob/main/INSTALL.md

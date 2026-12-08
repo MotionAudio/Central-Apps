@@ -148,7 +148,7 @@ try {
 
   // ------------------------------------------------------------- (10.0.1) no website yet: straight from the published "libraries" release
   console.log("\nNo website yet - the published release (10.0.1):");
-  const REL = { ok: true, source: "release", libraries: LIST.libraries.map((l) => Object.assign({}, l, { url: "https://github.com/MotionAudio/central-apps/releases/download/libraries/" + l.file })) };
+  const REL = { ok: true, source: "release", libraries: LIST.libraries.map((l) => Object.assign({}, l, { url: "https://github.com/motionaudioorg-web/Central-Apps/releases/download/libraries/" + l.file })) };
   const p5 = await browser.newPage(); const e5 = []; p5.on("pageerror", (e) => e5.push(String(e)));
   await p5.goto(settingsPage("release", `window.PP_LICENSE_CONFIG = { server: "", required: false };
     window.__cu = []; var inst = [], prog = null; window.CU = { libraries: { list: function () { return Promise.resolve({ ok: true, installed: inst }); },
@@ -168,7 +168,7 @@ try {
   await check("Install downloads from the release (its url and sha256) and the progress bar moves; then it's installed", async () => {
     await p5.click('[data-lib-install="central-pedals-library"]'); await wait(300);
     const r = await p5.evaluate(() => ({ call: window.__cu.filter((c) => c[0] === "install").pop(), bar: (document.querySelector('#libSettings li[data-lib="central-pedals-library"] progress') || {}).value, text: document.getElementById("libSettings").textContent }));
-    assert.equal(r.call[1].url, "https://github.com/MotionAudio/central-apps/releases/download/libraries/central-pedals-library-1.0.zip"); assert.equal(r.call[1].sha256, SHA.pedals);
+    assert.equal(r.call[1].url, "https://github.com/motionaudioorg-web/Central-Apps/releases/download/libraries/central-pedals-library-1.0.zip"); assert.equal(r.call[1].sha256, SHA.pedals);
     assert.equal(r.bar, 50000, r.text); assert.ok(/50 KB of 200 KB/.test(r.text), r.text);
     await p5.evaluate(() => window.__finish()); await wait(300);
     assert.ok(/Central Pedals Library 1\.0 is installed/.test(await p5.textContent("#libSettings")));

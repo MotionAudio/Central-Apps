@@ -8,7 +8,7 @@
 # download is kept, so the next card is quicker.
 set -euo pipefail
 
-REPO="MotionAudio/Central-Apps"
+REPO="motionaudioorg-web/Central-Apps"
 say()  { printf '\n\033[1;32m%s\033[0m\n' "$*"; }
 note() { printf '   %s\n' "$*"; }
 fail() { printf '\n\033[1;31m%s\033[0m\n' "$*" >&2; FAILED=1; exit 1; }

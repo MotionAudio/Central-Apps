@@ -1,6 +1,6 @@
 /* Play any sound as a plugin for the Raspberry Pi's instrument chain (and Linux with PipeWire): one shared
  * library that is both a LADSPA plugin (label "central_playany") and an LV2 plugin
- * (https://motionaudio.github.io/Central-Apps/plugins/playany). PipeWire's filter-chain hosts it inside the guitar
+ * (https://motionaudioorg-web.github.io/Central-Apps/plugins/playany). PipeWire's filter-chain hosts it inside the guitar
  * chain (instrument_host.py), so the synth mode's sound is in the same audio cycle as the guitar - no added buffer.
  *
  *   audio in  -> the guitar, bass or acoustic
@@ -186,7 +186,7 @@ static void lv2_run(LV2_Handle h, uint32_t n) { inst_run(h, n); }
 static void lv2_deact(LV2_Handle h) { inst_deactivate(h); }
 static void lv2_clean(LV2_Handle h) { inst_free(h); }
 static const void *lv2_ext(const char *u) { (void)u; return NULL; }
-static const LV2_Descriptor lv2 = { "https://motionaudio.github.io/Central-Apps/plugins/playany", lv2_inst, lv2_connect, NULL, lv2_run, lv2_deact, lv2_clean, lv2_ext };
+static const LV2_Descriptor lv2 = { "https://motionaudioorg-web.github.io/Central-Apps/plugins/playany", lv2_inst, lv2_connect, NULL, lv2_run, lv2_deact, lv2_clean, lv2_ext };
 __attribute__((visibility("default"))) const LV2_Descriptor *lv2_descriptor(uint32_t i) { return i == 0 ? &lv2 : NULL; }
 
 /* (for the test: the port table, so the LV2 description can be checked against it) */

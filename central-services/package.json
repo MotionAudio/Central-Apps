@@ -3,7 +3,7 @@
   "productName": "Central Services",
   "version": "10.8.1",
   "description": "Central Services: your church's schedule - worship and production teams, who is asked, who said yes or no.",
-  "homepage": "https://motionaudio.github.io/Central-Apps/",
+  "homepage": "https://motionaudioorg-web.github.io/Central-Apps/",
   "main": "main.js",
   "author": {
     "name": "MotionAudio",

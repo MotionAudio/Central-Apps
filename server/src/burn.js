@@ -95,7 +95,7 @@ async function ownerGate(req) {
 }
 
 // ---------------------------------------------------------------- GitHub (the private repo's releases)
-const repo = () => process.env.BURN_REPO || "MotionAudio/central-native";
+const repo = () => process.env.BURN_REPO || "motionaudioorg-web/central-native";
 const ghApi = () => (process.env.BURN_GITHUB_API || "https://api.github.com").replace(/\/+$/, "");
 function ghHeaders(accept) {
   const h = { Accept: accept || "application/vnd.github+json", "User-Agent": "motion-audio-burner", "X-GitHub-Api-Version": "2022-11-28" };

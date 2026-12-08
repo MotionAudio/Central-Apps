@@ -38,7 +38,7 @@ cp "$F" "$DEST/$BIN"; chmod +x "$DEST/$BIN"
   echo "libx264); the full text follows. The source code: ffmpeg 9.0.2 from https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz"
   echo "(or https://git.ffmpeg.org/ffmpeg.git, tag n9.0.2), with the build scripts and library versions named above."
   echo "Written offer: for three years from each release, we provide the complete corresponding source of this"
-  echo "binary on request - open an issue at https://github.com/MotionAudio/Central-Apps/issues."
+  echo "binary on request - open an issue at https://github.com/motionaudioorg-web/Central-Apps/issues."
   echo
   cat "$ROOT/tools/licenses/GPL-3.0.txt"
 } > "$DEST/LICENSE.ffmpeg.txt"

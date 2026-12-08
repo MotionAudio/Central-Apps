@@ -4,7 +4,7 @@
 
 # Play any sound (central-usage/native/playany/playany-plugin.c). The port order is the plugin's P_* order;
 # test-playany-plugin checks this file against the plugin's own table.
-<https://motionaudio.github.io/Central-Apps/plugins/playany>
+<https://motionaudioorg-web.github.io/Central-Apps/plugins/playany>
     a lv2:Plugin , lv2:InstrumentPlugin ;
     doap:name "Central Play Any Sound" ;
     doap:license <https://opensource.org/licenses/MIT> ;

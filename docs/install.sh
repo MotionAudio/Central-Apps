@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Install (or update) a Central app on Linux with one line:
-#   curl -fsSL https://motionaudio.github.io/Central-Apps/install.sh | bash -s control
+#   curl -fsSL https://motionaudioorg-web.github.io/Central-Apps/install.sh | bash -s control
 # Apps: control (Central Control), usage (Central Usage), pedal-control (Central Pedal Control), services (Central Services),
 # production (Central Production).
 # No app named: it asks. Ubuntu, Debian, Mint, Pop!_OS…: the newest .deb, installed with apt (it brings what the app needs).
 # Other Linux: the AppImage in ~/Applications, with a menu entry. Every download is checked against the release's SHA256SUMS.
 set -euo pipefail
 
-REPO="MotionAudio/Central-Apps"
-PAGE="https://motionaudio.github.io/Central-Apps"
+REPO="motionaudioorg-web/Central-Apps"
+PAGE="https://motionaudioorg-web.github.io/Central-Apps"
 say() { printf '\033[1m%s\033[0m\n' "$*"; }
 fail() { printf '\033[31m%s\033[0m\n' "$*" >&2; exit 1; }
 

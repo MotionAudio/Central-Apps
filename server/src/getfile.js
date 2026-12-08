@@ -8,8 +8,8 @@ import { config } from "./config.js";
 import { libraries } from "./libraries.js";
 
 const API = () => (process.env.CC_UPDATE_API || "https://api.github.com").replace(/\/+$/, "");
-const REPO = () => process.env.CC_UPDATE_REPO || "MotionAudio/Central-Apps";
-const PAGES = () => (process.env.CC_PAGES_URL || "https://motionaudio.github.io/Central-Apps").replace(/\/+$/, "");
+const REPO = () => process.env.CC_UPDATE_REPO || "motionaudioorg-web/Central-Apps";
+const PAGES = () => (process.env.CC_PAGES_URL || "https://motionaudioorg-web.github.io/Central-Apps").replace(/\/+$/, "");
 const FRESH_MS = 10 * 60e3;
 let rel = { at: 0, assets: null, version: null };
 let installSh = { at: 0, text: null };

@@ -22,19 +22,19 @@ const SIGNED = "/signed/board.zip?sig=abc";
 const gh = http.createServer((req, res) => {
   const u = new URL(req.url, "http://x"), send = (o, code) => { res.statusCode = code || 200; res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(o)); };
   if (req.headers.authorization !== "Bearer ghp_test") return send({ message: "Bad credentials" }, 401);
-  if (u.pathname === "/repos/MotionAudio/central-native/releases") return send(u.searchParams.get("page") === "1" ? [
+  if (u.pathname === "/repos/motionaudioorg-web/central-native/releases") return send(u.searchParams.get("page") === "1" ? [
     { tag_name: "boards-pad-pedal-rev-b", name: "Pad Pedal rev B: case and wiring", published_at: "2026-12-07T00:00:00Z", assets: [{ id: 11, name: "boards-pad-pedal-case.zip", size: 2400000 }] },
     { tag_name: "pedal-v11.0.0-11", name: "Central Pedal 11.0.0", published_at: "2026-12-01T00:00:00Z", assets: [{ id: 12, name: "central-pedal-11.0.0-11.zip", size: 840000000 }] },
     { tag_name: "draft-x", draft: true, assets: [] }] : []);
-  if (u.pathname === "/repos/MotionAudio/Central-Apps/releases") return send(u.searchParams.get("page") === "1" ? [
+  if (u.pathname === "/repos/motionaudioorg-web/Central-Apps/releases") return send(u.searchParams.get("page") === "1" ? [
     { tag_name: "v10.8.0", name: "Central 10.8.0", published_at: "2026-12-02T00:00:00Z", assets: [{ id: 21, name: "CentralControl-10.8.0-amd64.deb", size: 140000000 }] }] : []);
-  if (u.pathname === "/repos/MotionAudio/central-native/releases/assets/11") {
+  if (u.pathname === "/repos/motionaudioorg-web/central-native/releases/assets/11") {
     if (req.headers.accept === "application/octet-stream") { res.statusCode = 302; res.setHeader("Location", "http://127.0.0.1:" + gh.address().port + SIGNED); return res.end(); }
-    return send({ id: 11, name: "boards-pad-pedal-case.zip", size: 2400000, browser_download_url: "https://github.com/MotionAudio/central-native/releases/download/x/boards-pad-pedal-case.zip" });
+    return send({ id: 11, name: "boards-pad-pedal-case.zip", size: 2400000, browser_download_url: "https://github.com/motionaudioorg-web/central-native/releases/download/x/boards-pad-pedal-case.zip" });
   }
-  if (u.pathname === "/repos/MotionAudio/Central-Apps/releases/assets/21") return send({ id: 21, name: "CentralControl-10.8.0-amd64.deb", size: 140000000, browser_download_url: "https://github.com/MotionAudio/Central-Apps/releases/download/v10.8.0/CentralControl-10.8.0-amd64.deb" });
-  if (u.pathname === "/repos/MotionAudio/central-native/contents/hardware/pad-pedal/case/stl") return send([{ type: "file", path: "hardware/pad-pedal/case/stl/pad-pedal-deck.stl", name: "pad-pedal-deck.stl", size: 1900000 }, { type: "dir", path: "hardware/pad-pedal/case/stl/x", name: "x" }]);
-  if (u.pathname === "/repos/MotionAudio/central-native/contents/docs/PAD-PEDAL.md") { res.setHeader("Content-Type", "text/markdown"); return res.end("# Central Pad Pedal\n"); }
+  if (u.pathname === "/repos/motionaudioorg-web/Central-Apps/releases/assets/21") return send({ id: 21, name: "CentralControl-10.8.0-amd64.deb", size: 140000000, browser_download_url: "https://github.com/motionaudioorg-web/Central-Apps/releases/download/v10.8.0/CentralControl-10.8.0-amd64.deb" });
+  if (u.pathname === "/repos/motionaudioorg-web/central-native/contents/hardware/pad-pedal/case/stl") return send([{ type: "file", path: "hardware/pad-pedal/case/stl/pad-pedal-deck.stl", name: "pad-pedal-deck.stl", size: 1900000 }, { type: "dir", path: "hardware/pad-pedal/case/stl/x", name: "x" }]);
+  if (u.pathname === "/repos/motionaudioorg-web/central-native/contents/docs/PAD-PEDAL.md") { res.setHeader("Content-Type", "text/markdown"); return res.end("# Central Pad Pedal\n"); }
   if (u.pathname.startsWith("/repos/") && u.pathname.includes("/contents/")) return send({ message: "Not Found" }, 404);
   return send({}, 404);
 });
@@ -76,7 +76,7 @@ try {
   ok(priv.docs.some((d) => d.files.some((f) => f.name === "pad-pedal-deck.stl")) && priv.docs.some((d) => d.files.some((f) => f.path === "docs/PAD-PEDAL.md")), "the manuals and the case's STLs (folders listed, sub-folders left out)");
   const f = (await j("GET", "/admin/everything/file?repo=private&id=11", null, staff)).body;
   ok(f.url && f.url.endsWith(SIGNED), "a private file: GitHub's short signed link (" + f.url + ")");
-  ok(((await j("GET", "/admin/everything/file?repo=public&id=21", null, owner)).body.url || "").startsWith("https://github.com/MotionAudio/Central-Apps/releases/download/"), "a public file: its download link");
+  ok(((await j("GET", "/admin/everything/file?repo=public&id=21", null, owner)).body.url || "").startsWith("https://github.com/motionaudioorg-web/Central-Apps/releases/download/"), "a public file: its download link");
   const d = await fetch(base + "/v1/admin/everything/doc?repo=private&path=docs/PAD-PEDAL.md", { headers: { Authorization: "Bearer " + staff } });
   ok(d.ok && (await d.text()).startsWith("# Central Pad Pedal") && /attachment; filename="PAD-PEDAL.md"/.test(d.headers.get("content-disposition") || ""), "a manual comes down as a file");
   ok((await fetch(base + "/v1/admin/everything/doc?repo=private&path=src/main.cpp", { headers: { Authorization: "Bearer " + staff } })).status === 403, "a file that isn't on the list is refused");

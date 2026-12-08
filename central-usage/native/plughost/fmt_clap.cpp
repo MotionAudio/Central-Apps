@@ -114,7 +114,7 @@ struct ClapPlug : Plug {
   bool init(const std::string &path, const std::string &cid, std::string &err) {
     lib = loadLib(path, err); if (!lib) return false;
     auto *fac = (const clap_plugin_factory_t *)lib->entry->get_factory(CLAP_PLUGIN_FACTORY_ID); if (!fac) { err = "no plugins inside"; return false; }
-    host.clap_version = CLAP_VERSION; host.host_data = this; host.name = "Central"; host.vendor = "Motion Audio"; host.url = "https://motionaudio.github.io/Central-Apps/"; host.version = "9";
+    host.clap_version = CLAP_VERSION; host.host_data = this; host.name = "Central"; host.vendor = "Motion Audio"; host.url = "https://motionaudioorg-web.github.io/Central-Apps/"; host.version = "9";
     host.get_extension = hostExt;
     host.request_restart = [](const clap_host_t *h) { of(h)->wantRestart = true; };
     host.request_process = [](const clap_host_t *) {};
