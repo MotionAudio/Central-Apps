@@ -12,7 +12,7 @@ let pw; try { pw = createRequire(import.meta.url)("playwright"); } catch (_) { t
 const { chromium } = pw;
 const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const db = process.argv[2] || "postgres://postgres@127.0.0.1:55432/ma", port = Number(process.argv[3] || 18995), base = "http://127.0.0.1:" + port, DEMO = "riverstone-demo@motionaudio.org";
-const srv = spawn(process.execPath, [path.join(repo, "server/src/index.js")], { env: Object.assign({}, process.env, { DATABASE_URL: db, PORT: String(port), STRIPE_SECRET_KEY: "", RESEND_API_KEY: "", PUBLIC_URL: base, ADMIN_EMAILS: DEMO, REMINDERS: "off", CURRENT_VERSION: "10.2", CC_UPDATE_API: "http://127.0.0.1:9", REVIEW_PATH: "/review-check" }), stdio: ["ignore", "pipe", "pipe"] });
+const srv = spawn(process.execPath, [path.join(repo, "server/src/index.js")], { env: Object.assign({}, process.env, { DATABASE_URL: db, PORT: String(port), STRIPE_SECRET_KEY: "", RESEND_API_KEY: "", PUBLIC_URL: base, ADMIN_EMAILS: DEMO, REMINDERS: "off", CURRENT_VERSION: "10.2", CC_UPDATE_API: "http://127.0.0.1:9", EVERYTHING_GITHUB_API: "http://127.0.0.1:9", BURN_GITHUB_API: "http://127.0.0.1:9", GITHUB_TOKEN: "", REVIEW_PATH: "/review-check" }), stdio: ["ignore", "pipe", "pipe"] });
 let log = ""; srv.stdout.on("data", (d) => (log += d)); srv.stderr.on("data", (d) => (log += d));
 for (let i = 0; i < 150 && !/Motion Audio server on/.test(log); i++) await new Promise((r) => setTimeout(r, 100));
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
@@ -24,15 +24,25 @@ const VISITOR = ["/apps/central-pedal-control.html", "/apps/central-usage.html",
   "/apps/pedal/", "/apps/pedal-control/", "/apps/control/", "/apps/usage/", "/apps/services/", "/apps/production/",
   "/sounds/", "/sounds/keys/", "/sounds/instrument/", "/sounds/pads/", "/sounds/plugins/", "/sounds/pedals/", "/sounds/utility/", "/sounds/tracks/",
   "/help/article.html?a=set-up-the-central-pedal", "/status/"];
-const checked = new Map();
+const checked = new Map(), PAGE_LIMIT = Number(process.env.PAGE_LIMIT || 300);
 async function linkOk(url) {
   if (checked.has(url)) return checked.get(url);
-  const r = await fetch(url, { redirect: "follow" }).then((x) => x.status).catch(() => 0); checked.set(url, r); return r;
+  const r = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(15000) }).then((x) => { x.body && x.body.cancel().catch(() => {}); return x.status; }).catch(() => 0); checked.set(url, r); return r;
 }
 async function crawl(ctx, who, extra) {
+  // (10.8.1) only this server: nothing on the internet (fonts, Stripe, GitHub) - the same on a laptop and on GitHub's runners
+  await ctx.route("**/*", (r) => (r.request().url().startsWith(base) ? r.continue() : r.abort()));
   for (const u of PAGES.concat(extra || [])) {
-    const p = await ctx.newPage(), t0 = Date.now(); let errs = [];
-    p.on("close", () => { if (process.env.CRAWL_TIMES) console.log(`    ${who} ${u}: ${((Date.now() - t0) / 1000).toFixed(1)} s`); });
+    const p = await ctx.newPage(), t0 = Date.now();
+    p.setDefaultTimeout(15000); p.setDefaultNavigationTimeout(30000);
+    // a page that is still going after PAGE_LIMIT seconds is closed and listed (so one stuck page can't eat the whole run)
+    let stuck = false; const dog = setTimeout(() => { stuck = true; note(`[${who}] ${u}: still going after ${PAGE_LIMIT} s, left`); p.close().catch(() => {}); }, PAGE_LIMIT * 1000);
+    p.on("close", () => { clearTimeout(dog); console.log(`    ${who} ${u}: ${((Date.now() - t0) / 1000).toFixed(1)} s`); });
+    try { await visit(p, u); } catch (e) { if (!stuck) note(`[${who}] ${u}: the crawl stopped: ${String(e.message).slice(0, 120)}`); }
+    await p.close().catch(() => {});
+  }
+  async function visit(p, u) {
+    let errs = [];
     p.on("console", (m) => { if (m.type() === "error" && !/stripe|Failed to load resource: net::ERR_/.test(m.text())) errs.push("console: " + m.text().slice(0, 160)); });
     p.on("pageerror", (e) => errs.push("pageerror: " + e.message.slice(0, 160)));
     p.on("response", (r) => { const x = r.url(); if (r.status() >= 400 && x.startsWith(base) && !/favicon/.test(x)) errs.push(r.status() + " " + x.replace(base, "")); });
@@ -65,7 +75,6 @@ async function crawl(ctx, who, extra) {
       if (await p.$(".modal")) { const c = await p.$(".modal [data-close]"); if (c) await c.click().catch(() => {}); else await p.keyboard.press("Escape"); await p.evaluate(() => { const h = document.getElementById("modalHost"); if (h) h.innerHTML = ""; }); }
       if (new URL(p.url()).pathname !== new URL(base + u).pathname) { await p.goto(base + u, { waitUntil: "networkidle" }).catch(() => {}); }
     }
-    await p.close();
   }
 }
 const visitor = await browser.newContext({ viewport: { width: 1280, height: 860 } });
